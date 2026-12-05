@@ -1,18 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CollabNet: A Web-Based Community Extension Service and Partnership Management System</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <!-- Custom Theme CSS -->
     <link href="/assets/css/collabnet-theme.css" rel="stylesheet">
+
     <style>
         .top-hero-banner {
             background-color: #153e8e;
@@ -20,269 +26,1335 @@
             padding-top: 3.5rem;
             padding-bottom: 7.5rem;
         }
+
         .overlapping-card-wrapper {
             margin-top: -5.5rem;
         }
+
         .about-role-card {
             border-radius: 0.85rem;
             border: 1px solid #e9ecef;
             background: #f8f9fa;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
+
         .about-role-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(21, 62, 142, 0.08);
         }
+
+        .account-notice {
+            background: #f0f6ff;
+            border: 1px solid #d6e4ff;
+            border-radius: 0.75rem;
+            padding: 14px;
+        }
+
+        .account-notice-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 10px;
+            background: #dbeafe;
+            color: #153e8e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .account-notice-title {
+            color: #153e8e;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .account-notice-text {
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #64748b;
+        }
+
+        .account-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .account-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            background: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 575.98px) {
+            .top-hero-banner {
+                padding-top: 2.5rem;
+                padding-bottom: 7rem;
+            }
+        }
     </style>
 </head>
+
 <body class="bg-light">
 
-<!-- Top Hero Banner -->
+<!-- ==========================================
+     TOP HERO BANNER
+=========================================== -->
+
 <div class="top-hero-banner text-center text-white px-3 shadow-sm">
-    <h1 class="fw-extrabold mb-1 text-white" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.5rem;">
+
+    <h1 class="fw-extrabold mb-1 text-white"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.5rem;">
+
         Collab<span style="color: #00bfff;">Net</span>
+
     </h1>
-    <p class="text-white-50 small fw-semibold mb-0" style="font-size: 0.9rem;">Vinzons LGU & OLLCF Extension Portal</p>
+
+    <p class="text-white-50 small fw-semibold mb-0"
+       style="font-size: 0.9rem;">
+
+        Vinzons LGU &amp; OLLCF Extension Portal
+
+    </p>
+
 </div>
 
-<!-- Overlapping Portal Card -->
-<div class="container overlapping-card-wrapper mb-4">
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-5">
-            <div class="card border-0 shadow-lg p-4 p-md-5 bg-white" style="border-radius: 1.25rem;">
-                <h4 class="text-center fw-bold text-dark mb-1">Portal Sign In</h4>
-                <p class="text-center text-muted small mb-4">Enter your credentials to access your account</p>
+<!-- ==========================================
+     LOGIN CARD
+=========================================== -->
 
-                <!-- Error Alert Box -->
-                <div id="errorAlert" class="alert alert-danger py-2 px-3 small mb-3 text-center d-none align-items-center justify-content-center gap-2" style="font-size: 0.8rem; border-radius: 0.5rem;">
+<div class="container overlapping-card-wrapper mb-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-8 col-lg-5">
+
+            <div class="card border-0 shadow-lg p-4 p-md-5 bg-white"
+                 style="border-radius: 1.25rem;">
+
+                <h4 class="text-center fw-bold text-dark mb-1">
+
+                    Portal Sign In
+
+                </h4>
+
+                <p class="text-center text-muted small mb-4">
+
+                    Enter your credentials to access your account
+
+                </p>
+
+                <!-- ERROR ALERT -->
+
+                <div id="errorAlert"
+                     class="alert alert-danger py-2 px-3 small mb-3 text-center d-none align-items-center justify-content-center gap-2"
+                     style="font-size: 0.8rem; border-radius: 0.5rem;"
+                     role="alert"
+                     aria-live="polite">
+
                     <i class="bi bi-exclamation-triangle-fill"></i>
+
                     <span id="errorMessage"></span>
+
                 </div>
+
+                <!-- LOGIN FORM -->
 
                 <form id="loginForm">
+
+                    <!-- EMAIL OR STUDENT ID -->
+
                     <div class="mb-3">
-                        <label class="form-label text-muted fw-bold text-uppercase mb-1" style="font-size: 0.68rem; letter-spacing: 0.5px;">EMAIL OR STUDENT ID</label>
+
+                        <label for="login_input"
+                               class="form-label text-muted fw-bold text-uppercase mb-1"
+                               style="font-size: 0.68rem; letter-spacing: 0.5px;">
+
+                            EMAIL OR STUDENT ID
+
+                        </label>
+
                         <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 0.5rem 0 0 0.5rem;"><i class="bi bi-person-badge"></i></span>
-                            <input type="text" id="login_input" name="login_input" class="form-control border-start-0 ps-0" placeholder="user@ollcf.edu.ph or 2026-00123" required style="border-radius: 0 0.5rem 0.5rem 0;">
+
+                            <span class="input-group-text bg-white border-end-0 text-muted"
+                                  style="border-radius: 0.5rem 0 0 0.5rem;">
+
+                                <i class="bi bi-person-badge"></i>
+
+                            </span>
+
+                            <input type="text"
+                                   id="login_input"
+                                   name="login_input"
+                                   class="form-control border-start-0 ps-0"
+                                   placeholder="user@ollcf.edu.ph or 2026-00123"
+                                   autocomplete="username"
+                                   autocapitalize="none"
+                                   spellcheck="false"
+                                   maxlength="100"
+                                   required
+                                   style="border-radius: 0 0.5rem 0.5rem 0;">
+
                         </div>
-                    </div>
-                    
-                    <!-- Password Input with Eye Icon -->
-                    <div class="mb-4">
-                        <label class="form-label text-muted fw-bold text-uppercase mb-1" style="font-size: 0.68rem; letter-spacing: 0.5px;">PASSWORD</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 0.5rem 0 0 0.5rem;"><i class="bi bi-lock"></i></span>
-                            <input type="password" id="password" name="password" class="form-control border-start-0 border-end-0 ps-0" placeholder="••••••••" required>
-                            <button class="btn btn-outline-secondary border-start-0 bg-white text-muted" type="button" id="togglePasswordBtn" style="border-radius: 0 0.5rem 0.5rem 0;">
-                                <i id="togglePasswordIcon" class="bi bi-eye-slash"></i>
-                            </button>
-                        </div>
+
                     </div>
 
-                    <button type="submit" id="submitBtn" class="btn btn-primary w-100 fw-bold py-2 mb-3 shadow-sm" style="border-radius: 0.5rem; background-color: #0d6efd;">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    <!-- PASSWORD -->
+
+                    <div class="mb-4">
+
+                        <label for="password"
+                               class="form-label text-muted fw-bold text-uppercase mb-1"
+                               style="font-size: 0.68rem; letter-spacing: 0.5px;">
+
+                            PASSWORD
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-white border-end-0 text-muted"
+                                  style="border-radius: 0.5rem 0 0 0.5rem;">
+
+                                <i class="bi bi-lock"></i>
+
+                            </span>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-control border-start-0 border-end-0 ps-0"
+                                   placeholder="••••••••"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button class="btn btn-outline-secondary border-start-0 bg-white text-muted"
+                                    type="button"
+                                    id="togglePasswordBtn"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                    style="border-radius: 0 0.5rem 0.5rem 0;">
+
+                                <i id="togglePasswordIcon"
+                                   class="bi bi-eye-slash">
+                                </i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <button type="submit"
+                            id="submitBtn"
+                            class="btn btn-primary w-100 fw-bold py-2 mb-3 shadow-sm"
+                            style="border-radius: 0.5rem; background-color: #0d6efd;">
+
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+
+                        Sign In
+
                     </button>
+
                 </form>
 
-                <div class="text-center small text-muted pt-3 border-top">
-                    New student volunteer? <a href="/register.html" class="fw-bold text-primary text-decoration-none">Register here</a>
+                <!-- ==================================
+                     STUDENT ACCOUNT NOTICE
+                =================================== -->
+
+                <div class="pt-3 border-top">
+
+                    <div class="account-notice">
+
+                        <div class="d-flex align-items-start gap-2">
+
+                            <div class="account-notice-icon">
+
+                                <i class="bi bi-mortarboard-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <div class="account-notice-title mb-1">
+
+                                    New Student Volunteer?
+
+                                </div>
+
+                                <p class="account-notice-text mb-2">
+
+                                    Please visit your College Dean's Office
+                                    to request a CollabNet student account.
+                                    Public self-registration is no longer
+                                    available.
+
+                                </p>
+
+                                <button type="button"
+                                        class="btn btn-link btn-sm text-decoration-none fw-bold p-0"
+                                        style="font-size: 0.76rem;"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#accountGuideModal">
+
+                                    <i class="bi bi-info-circle me-1"></i>
+
+                                    How to Get an Account
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <div class="text-center mt-2">
-                    <button type="button" class="btn btn-link btn-sm text-decoration-none text-secondary fw-semibold p-0" data-bs-toggle="modal" data-bs-target="#aboutCollabNetModal">
-                        <i class="bi bi-info-circle-fill text-primary me-1"></i>About CollabNet
+                <!-- ABOUT COLLABNET -->
+
+                <div class="text-center mt-3">
+
+                    <button type="button"
+                            class="btn btn-link btn-sm text-decoration-none text-secondary fw-semibold p-0"
+                            data-bs-toggle="modal"
+                            data-bs-target="#aboutCollabNetModal">
+
+                        <i class="bi bi-info-circle-fill text-primary me-1"></i>
+
+                        About CollabNet
+
                     </button>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
-<!-- About CollabNet Modal -->
-<div class="modal fade" id="aboutCollabNetModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+<!-- ==========================================
+     STUDENT ACCOUNT GUIDE MODAL
+=========================================== -->
+
+<div class="modal fade"
+     id="accountGuideModal"
+     tabindex="-1"
+     aria-labelledby="accountGuideTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-            <div class="modal-header border-0 text-white px-4 pt-4 pb-3" style="background: linear-gradient(135deg, #153e8e 0%, #0d6efd 100%);">
-                <div>
-                    <span class="badge bg-white bg-opacity-25 text-white text-uppercase fw-bold mb-1" style="font-size: 0.65rem; letter-spacing: 0.5px;">
-                        OLLCF &amp; LGU Vinzons Community Extension Portal
-                    </span>
-                    <h4 class="modal-title fw-bold mb-0">
-                        About Collab<span style="color: #00bfff;">Net</span>
-                    </h4>
-                </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            <div class="modal-header border-0 text-white px-4 py-3"
+                 style="background: linear-gradient(135deg, #153e8e 0%, #0d6efd 100%);">
+
+                <h5 id="accountGuideTitle"
+                    class="modal-title fw-bold">
+
+                    <i class="bi bi-person-plus-fill me-2"></i>
+
+                    Student Account Guide
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
             </div>
 
             <div class="modal-body p-4">
-                <p class="text-dark mb-3" style="font-size: 0.92rem; line-height: 1.65;">
-                    <strong>CollabNet</strong> is the official digital bridge between <strong>Our Lady of Lourdes College Foundation (OLLCF)</strong> and the <strong>Local Government Unit (LGU) of Vinzons, Camarines Norte</strong> for community extension programs and civic partnerships.
+
+                <p class="text-muted small mb-4">
+
+                    Follow these steps to obtain your official
+                    CollabNet student volunteer account.
+
                 </p>
 
-                <!-- What CollabNet Addresses -->
-                <div class="bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3 p-3 mb-4">
-                    <h6 class="text-primary fw-bold text-uppercase mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">
-                        <i class="bi bi-bullseye me-1"></i>What CollabNet Addresses
-                    </h6>
-                    <p class="text-dark mb-0" style="font-size: 0.84rem; line-height: 1.55;">
-                        Traditional outreach coordination often suffers from delayed announcements, manual paper attendance sheets, unverified volunteer hours, and scattered Memorandum of Agreement (MOA) tracking. CollabNet centralizes activity proposals, enforces on-site PIN-verified Time-In/Time-Out logs, and keeps student extension records transparent and accountable.
-                    </p>
-                </div>
+                <!-- STEP 1 -->
 
-                <!-- Why Join as a Student Volunteer -->
-                <h6 class="text-muted fw-bold text-uppercase mb-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">
-                    Why Join as a Student Volunteer?
-                </h6>
-                <div class="row g-3 mb-3">
-                    <div class="col-md-4">
-                        <div class="about-role-card p-3 h-100">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="badge bg-primary bg-opacity-10 text-primary p-2 rounded-3">
-                                    <i class="bi bi-heart-pulse-fill fs-5"></i>
-                                </span>
-                                <strong class="text-dark small">Serve Local Communities</strong>
-                            </div>
-                            <p class="text-muted mb-0" style="font-size: 0.8rem; line-height: 1.5;">
-                                Make a direct, meaningful difference in Vinzons barangays through health drives, coastal cleanups, literacy campaigns, and disaster preparedness outreach.
-                            </p>
-                        </div>
+                <div class="account-step">
+
+                    <div class="step-number">1</div>
+
+                    <div>
+
+                        <strong class="text-dark small">
+
+                            Visit Your College Dean's Office
+
+                        </strong>
+
+                        <p class="text-muted small mb-0 mt-1">
+
+                            Request the creation of your
+                            CollabNet student account.
+
+                        </p>
+
                     </div>
 
-                    <div class="col-md-4">
-                        <div class="about-role-card p-3 h-100">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="badge bg-success bg-opacity-10 text-success p-2 rounded-3">
-                                    <i class="bi bi-mortarboard-fill fs-5"></i>
-                                </span>
-                                <strong class="text-dark small">Apply Your Course Skills</strong>
-                            </div>
-                            <p class="text-muted mb-0" style="font-size: 0.8rem; line-height: 1.5;">
-                                Discover extension programs tailored to your academic program, turning classroom knowledge into hands-on leadership and civic engagement.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <div class="about-role-card p-3 h-100">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="badge bg-warning bg-opacity-10 text-warning p-2 rounded-3">
-                                    <i class="bi bi-patch-check-fill fs-5"></i>
-                                </span>
-                                <strong class="text-dark small">Verified Service Credits</strong>
-                            </div>
-                            <p class="text-muted mb-0" style="font-size: 0.8rem; line-height: 1.5;">
-                                Your rendered hours are accurately logged on-site and rewarded with official, QR-verifiable certificates upon completing full activity requirements.
-                            </p>
-                        </div>
-                    </div>
                 </div>
 
-                <div class="bg-light border rounded-3 p-3 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
-                    <span class="text-muted">
-                        <i class="bi bi-person-plus-fill text-primary me-1"></i>
-                        Ready to make an impact in Vinzons? Create your student volunteer account today.
-                    </span>
-                    <a href="/register.html" class="btn btn-sm btn-primary fw-bold px-3">
-                        Join as Student Volunteer
-                    </a>
+                <!-- STEP 2 -->
+
+                <div class="account-step">
+
+                    <div class="step-number">2</div>
+
+                    <div>
+
+                        <strong class="text-dark small">
+
+                            Provide Your Student Information
+
+                        </strong>
+
+                        <p class="text-muted small mb-0 mt-1">
+
+                            Provide your full name, Student ID,
+                            email address, academic program,
+                            and year level for account creation.
+
+                        </p>
+
+                    </div>
+
                 </div>
+
+                <!-- STEP 3 -->
+
+                <div class="account-step">
+
+                    <div class="step-number">3</div>
+
+                    <div>
+
+                        <strong class="text-dark small">
+
+                            Receive Your Temporary Password
+
+                        </strong>
+
+                        <p class="text-muted small mb-0 mt-1">
+
+                            The Dean will create your verified
+                            student account and provide your
+                            temporary login password privately.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- STEP 4 -->
+
+                <div class="account-step">
+
+                    <div class="step-number">4</div>
+
+                    <div>
+
+                        <strong class="text-dark small">
+
+                            Sign In to CollabNet
+
+                        </strong>
+
+                        <p class="text-muted small mb-0 mt-1">
+
+                            Enter your Student ID and the
+                            temporary password provided by
+                            the Dean.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- STEP 5 -->
+
+                <div class="account-step">
+
+                    <div class="step-number">5</div>
+
+                    <div>
+
+                        <strong class="text-dark small">
+
+                            Create Your Personal Password
+
+                        </strong>
+
+                        <p class="text-muted small mb-0 mt-1">
+
+                            You will be required to change your
+                            temporary password before accessing
+                            the Student Dashboard.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- STEP 6 -->
+
+                <div class="account-step">
+
+                    <div class="step-number">6</div>
+
+                    <div>
+
+                        <strong class="text-dark small">
+
+                            Access Your Student Dashboard
+
+                        </strong>
+
+                        <p class="text-muted small mb-0 mt-1">
+
+                            Sign in again using your new password
+                            to browse extension activities,
+                            register as a volunteer, monitor
+                            service hours, and access certificates.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- EXISTING ACCOUNT NOTICE -->
+
+                <div class="alert alert-success small mt-4 mb-0">
+
+                    <i class="bi bi-check-circle-fill me-1"></i>
+
+                    <strong>Already have an account?</strong>
+
+                    Continue using your existing credentials.
+                    You do not need to request a new account.
+
+                </div>
+
+                <div class="alert alert-warning small mt-3 mb-0">
+
+                    <i class="bi bi-key-fill me-1"></i>
+
+                    <strong>Forgot your password?</strong>
+
+                    Visit your College Dean's Office to
+                    request a temporary password reset.
+
+                </div>
+
             </div>
+
+            <div class="modal-footer border-0">
+
+                <button type="button"
+                        class="btn btn-primary btn-sm fw-bold px-4"
+                        data-bs-dismiss="modal">
+
+                    Back to Sign In
+
+                </button>
+
+            </div>
+
         </div>
+
     </div>
+
 </div>
 
+<!-- ==========================================
+     ABOUT COLLABNET MODAL
+=========================================== -->
+
+<div class="modal fade"
+     id="aboutCollabNetModal"
+     tabindex="-1"
+     aria-labelledby="aboutCollabNetTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+
+            <div class="modal-header border-0 text-white px-4 pt-4 pb-3"
+                 style="background: linear-gradient(135deg, #153e8e 0%, #0d6efd 100%);">
+
+                <div>
+
+                    <span class="badge bg-white bg-opacity-25 text-white text-uppercase fw-bold mb-1"
+                          style="font-size: 0.65rem; letter-spacing: 0.5px;">
+
+                        OLLCF &amp; LGU Vinzons Community Extension Portal
+
+                    </span>
+
+                    <h4 id="aboutCollabNetTitle"
+                        class="modal-title fw-bold mb-0">
+
+                        About Collab<span style="color: #00bfff;">Net</span>
+
+                    </h4>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <p class="text-dark mb-3"
+                   style="font-size: 0.92rem; line-height: 1.65;">
+
+                    <strong>CollabNet</strong> is the official
+                    digital bridge between
+
+                    <strong>
+                        Our Lady of Lourdes College Foundation (OLLCF)
+                    </strong>
+
+                    and the
+
+                    <strong>
+                        Local Government Unit (LGU) of Vinzons,
+                        Camarines Norte
+                    </strong>
+
+                    for community extension programs
+                    and civic partnerships.
+
+                </p>
+
+                <!-- WHAT COLLABNET ADDRESSES -->
+
+                <div class="bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3 p-3 mb-4">
+
+                    <h6 class="text-primary fw-bold text-uppercase mb-1"
+                        style="font-size: 0.72rem; letter-spacing: 0.5px;">
+
+                        <i class="bi bi-bullseye me-1"></i>
+
+                        What CollabNet Addresses
+
+                    </h6>
+
+                    <p class="text-dark mb-0"
+                       style="font-size: 0.84rem; line-height: 1.55;">
+
+                        Traditional outreach coordination often
+                        suffers from delayed announcements,
+                        manual paper attendance sheets,
+                        unverified volunteer hours, and scattered
+                        Memorandum of Agreement (MOA) tracking.
+
+                        CollabNet centralizes activity proposals,
+                        enforces on-site PIN-verified Time-In/Time-Out
+                        logs, and keeps student extension records
+                        transparent and accountable.
+
+                    </p>
+
+                </div>
+
+                <!-- STUDENT VOLUNTEER BENEFITS -->
+
+                <h6 class="text-muted fw-bold text-uppercase mb-2"
+                    style="font-size: 0.72rem; letter-spacing: 0.5px;">
+
+                    Why Join as a Student Volunteer?
+
+                </h6>
+
+                <div class="row g-3 mb-3">
+
+                    <div class="col-md-4">
+
+                        <div class="about-role-card p-3 h-100">
+
+                            <div class="d-flex align-items-center gap-2 mb-2">
+
+                                <span class="badge bg-primary bg-opacity-10 text-primary p-2 rounded-3">
+
+                                    <i class="bi bi-heart-pulse-fill fs-5"></i>
+
+                                </span>
+
+                                <strong class="text-dark small">
+
+                                    Serve Local Communities
+
+                                </strong>
+
+                            </div>
+
+                            <p class="text-muted mb-0"
+                               style="font-size: 0.8rem; line-height: 1.5;">
+
+                                Make a direct, meaningful difference
+                                in Vinzons barangays through health
+                                drives, coastal cleanups, literacy
+                                campaigns, and disaster preparedness
+                                outreach.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="about-role-card p-3 h-100">
+
+                            <div class="d-flex align-items-center gap-2 mb-2">
+
+                                <span class="badge bg-success bg-opacity-10 text-success p-2 rounded-3">
+
+                                    <i class="bi bi-mortarboard-fill fs-5"></i>
+
+                                </span>
+
+                                <strong class="text-dark small">
+
+                                    Apply Your Course Skills
+
+                                </strong>
+
+                            </div>
+
+                            <p class="text-muted mb-0"
+                               style="font-size: 0.8rem; line-height: 1.5;">
+
+                                Discover extension programs tailored
+                                to your academic program, turning
+                                classroom knowledge into hands-on
+                                leadership and civic engagement.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="about-role-card p-3 h-100">
+
+                            <div class="d-flex align-items-center gap-2 mb-2">
+
+                                <span class="badge bg-warning bg-opacity-10 text-warning p-2 rounded-3">
+
+                                    <i class="bi bi-patch-check-fill fs-5"></i>
+
+                                </span>
+
+                                <strong class="text-dark small">
+
+                                    Verified Service Credits
+
+                                </strong>
+
+                            </div>
+
+                            <p class="text-muted mb-0"
+                               style="font-size: 0.8rem; line-height: 1.5;">
+
+                                Your rendered hours are logged
+                                on-site and rewarded with official,
+                                QR-verifiable certificates upon
+                                completing full activity requirements.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DEAN ACCOUNT CREATION INFORMATION -->
+
+                <div class="bg-light border rounded-3 p-3 mb-3">
+
+                    <div class="d-flex align-items-start gap-3">
+
+                        <div class="account-notice-icon">
+
+                            <i class="bi bi-person-check-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong class="text-dark small">
+
+                                Dean-Managed Student Accounts
+
+                            </strong>
+
+                            <p class="text-muted small mt-1 mb-0">
+
+                                Student accounts are created and
+                                verified by the College Dean.
+                                This ensures that student volunteers
+                                are registered under their appropriate
+                                academic programs and departments.
+
+                                Newly created accounts require a
+                                password change upon first login.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- UPDATED CALL TO ACTION -->
+
+                <div class="bg-light border rounded-3 p-3 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+
+                    <span class="text-muted">
+
+                        <i class="bi bi-person-plus-fill text-primary me-1"></i>
+
+                        Ready to make an impact in Vinzons?
+                        Request your student account from your Dean.
+
+                    </span>
+
+                    <button type="button"
+                            id="openAccountGuideBtn"
+                            class="btn btn-sm btn-primary fw-bold px-3">
+
+                        How to Get an Account
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Existing Modal Alert Script -->
+
 <script src="/assets/js/modal-alert.js"></script>
+
 <script>
-// Toggle Password Visibility
-document.getElementById('togglePasswordBtn').addEventListener('click', () => {
-    const passwordInput = document.getElementById('password');
-    const icon = document.getElementById('togglePasswordIcon');
-    
-    if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        icon.classList.remove('bi-eye-slash');
-        icon.classList.add('bi-eye');
-    } else {
-        passwordInput.type = 'password';
-        icon.classList.remove('bi-eye');
-        icon.classList.add('bi-eye-slash');
-    }
-});
 
-document.getElementById('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
+// ==========================================
+// GLOBAL VARIABLES
+// ==========================================
 
-    const loginInput = document.getElementById('login_input').value.trim();
-    const passwordInput = document.getElementById('password').value.trim();
-    const errorAlert = document.getElementById('errorAlert');
-    const errorMessage = document.getElementById('errorMessage');
-    const submitBtn = document.getElementById('submitBtn');
+const loginForm = document.getElementById('loginForm');
 
-    // Reset error box state
+const loginInput = document.getElementById('login_input');
+
+const passwordInput = document.getElementById('password');
+
+const submitBtn = document.getElementById('submitBtn');
+
+const errorAlert = document.getElementById('errorAlert');
+
+const errorMessage = document.getElementById('errorMessage');
+
+let isAuthenticating = false;
+
+
+// ==========================================
+// TOGGLE PASSWORD VISIBILITY
+// ==========================================
+
+document.getElementById('togglePasswordBtn')
+    .addEventListener('click', () => {
+
+        const button =
+            document.getElementById('togglePasswordBtn');
+
+        const icon =
+            document.getElementById('togglePasswordIcon');
+
+        const isHidden =
+            passwordInput.type === 'password';
+
+        passwordInput.type =
+            isHidden ? 'text' : 'password';
+
+        icon.className = isHidden
+
+            ? 'bi bi-eye'
+
+            : 'bi bi-eye-slash';
+
+        button.setAttribute(
+            'aria-label',
+            isHidden ? 'Hide password' : 'Show password'
+        );
+
+        button.setAttribute(
+            'aria-pressed',
+            String(isHidden)
+        );
+    });
+
+
+// ==========================================
+// ERROR MESSAGE HELPERS
+// ==========================================
+
+function showError(message) {
+
+    errorMessage.textContent = message;
+
+    errorAlert.classList.remove('d-none');
+
+    errorAlert.classList.add('d-flex');
+}
+
+
+function clearError() {
+
+    errorMessage.textContent = '';
+
     errorAlert.classList.add('d-none');
+
     errorAlert.classList.remove('d-flex');
+}
 
-    if (!loginInput || !passwordInput) {
-        showError('Please enter both your Email / Student ID and password.');
-        return;
+
+loginInput.addEventListener(
+    'input',
+    clearError
+);
+
+
+passwordInput.addEventListener(
+    'input',
+    clearError
+);
+
+
+// ==========================================
+// CLEAR PREVIOUS AUTHENTICATION
+// ==========================================
+
+function clearAuthentication() {
+
+    localStorage.removeItem('token');
+
+    localStorage.removeItem('user');
+
+    sessionStorage.removeItem(
+        'dean_department_id'
+    );
+
+    sessionStorage.removeItem(
+        'dean_department_name'
+    );
+}
+
+
+// ==========================================
+// DETERMINE LOGIN DESTINATION
+// ==========================================
+
+function getLoginDestination(data) {
+
+    if (!data.user) {
+
+        throw new Error(
+            'Invalid user information received from the server.'
+        );
     }
 
-    try {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status"></span> Authenticating...`;
+    const role = String(
+        data.user.role || ''
+    ).trim().toLowerCase();
 
-        const res = await fetch('/api/auth/login', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json' 
-            },
-            body: JSON.stringify({ 
-                email: loginInput, 
-                password: passwordInput 
-            })
-        });
+    const destinations = {
 
-        const data = await res.json();
+        'student': '/student_dashboard.html',
 
-        if (res.ok && data.success) {
-            // SAVE JWT TOKEN & USER INFO TO LOCAL STORAGE
-            if (data.token) {
-                localStorage.setItem('token', data.token);
-            }
-            if (data.user) {
-                localStorage.setItem('user', JSON.stringify(data.user));
-            }
+        'dean': '/dean_select_department.html',
 
-            // REDIRECT BASED ON ROLE OR DEFAULT REDIRECT URL
-            const role = (data.user?.role || '').toLowerCase();
-            if (role === 'student') {
-                window.location.href = '/student_dashboard.html';
-            } else if (role === 'admin' || role === 'extension director') {
-                window.location.href = '/admin_dashboard.html';
-            } else if (role === 'lgu' || role === 'agency admin' || role === 'lgu coordinator') {
-                window.location.href = '/lgu_dashboard.html';
-            } else {
-                window.location.href = data.redirectUrl || '/student_dashboard.html';
-            }
-        } else {
-            showError(data.message || data.error || 'Login failed. Please check your credentials.');
+        'admin': '/admin_dashboard.html',
+
+        'extension director': '/admin_dashboard.html',
+
+        'lgu': '/lgu_dashboard.html',
+
+        'agency admin': '/lgu_dashboard.html',
+
+        'lgu coordinator': '/lgu_dashboard.html'
+    };
+
+    // Reject unknown roles instead of sending
+    // them to the Student Dashboard.
+
+    if (!Object.prototype.hasOwnProperty.call(
+        destinations,
+        role
+    )) {
+
+        throw new Error(
+            'Your account role is not recognized. Please contact the administrator.'
+        );
+    }
+
+    // Mandatory password change must be checked
+    // before normal role-based redirection.
+
+    const mustChangePassword =
+
+        data.must_change_password === true ||
+
+        data.user.must_change_password === true ||
+
+        data.redirectUrl === '/change_password.html';
+
+    if (mustChangePassword) {
+
+        if (role !== 'student') {
+
+            throw new Error(
+                'Your account requires assistance from the administrator.'
+            );
         }
-    } catch (err) {
-        console.error('Login request failed:', err);
-        showError('Unable to connect to the server. Please verify node server.js is running.');
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Sign In`;
+
+        return '/change_password.html';
     }
 
-    function showError(msg) {
-        errorMessage.textContent = msg;
-        errorAlert.classList.remove('d-none');
-        errorAlert.classList.add('d-flex');
+    // Use a known internal destination.
+
+    return destinations[role];
+}
+
+
+// ==========================================
+// LOGIN FORM SUBMISSION
+// ==========================================
+
+loginForm.addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (isAuthenticating) {
+
+            return;
+        }
+
+        clearError();
+
+        const identifier =
+            loginInput.value.trim();
+
+        // Do not trim passwords.
+        // Spaces may be part of a valid password.
+
+        const password =
+            passwordInput.value;
+
+        if (!identifier || !password) {
+
+            showError(
+                'Please enter both your Email / Student ID and password.'
+            );
+
+            return;
+        }
+
+        isAuthenticating = true;
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML = `
+
+            <span class="spinner-border spinner-border-sm me-1"
+                  role="status"
+                  aria-hidden="true">
+            </span>
+
+            Authenticating...
+        `;
+
+        loginInput.disabled = true;
+
+        passwordInput.disabled = true;
+
+        let redirecting = false;
+
+        try {
+
+            // Remove previous account information
+            // before starting a new login.
+
+            clearAuthentication();
+
+            const response = await fetch(
+                '/api/auth/login',
+                {
+
+                    method: 'POST',
+
+                    cache: 'no-store',
+
+                    headers: {
+
+                        'Content-Type': 'application/json',
+
+                        'Accept': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+
+                        email: identifier,
+
+                        password: password
+                    })
+                }
+            );
+
+            let data;
+
+            try {
+
+                data = await response.json();
+
+            } catch (error) {
+
+                throw new Error(
+                    'The server returned an invalid response. Please try again later.'
+                );
+            }
+
+            // Validate login result.
+
+            if (!response.ok || !data.success) {
+
+                showError(
+
+                    data.message ||
+
+                    data.error ||
+
+                    'Login failed. Please check your credentials.'
+                );
+
+                return;
+            }
+
+            // Validate authentication information.
+
+            if (
+                typeof data.token !== 'string' ||
+                !data.token ||
+                !data.user ||
+                !data.user.role
+            ) {
+
+                throw new Error(
+                    'Incomplete authentication information received from the server.'
+                );
+            }
+
+            // Determine destination before saving
+            // authentication information.
+
+            const destination =
+                getLoginDestination(data);
+
+            const mustChangePassword =
+                destination === '/change_password.html';
+
+            // Preserve the existing localStorage
+            // structure used by CollabNet dashboards.
+
+            const user = {
+
+                ...data.user,
+
+                must_change_password:
+                    mustChangePassword
+            };
+
+            localStorage.setItem(
+                'token',
+                data.token
+            );
+
+            localStorage.setItem(
+                'user',
+                JSON.stringify(user)
+            );
+
+            // Clear password input after login.
+
+            passwordInput.value = '';
+
+            // Display successful authentication.
+
+            submitBtn.innerHTML = `
+
+                <i class="bi bi-check-circle-fill me-1"></i>
+
+                Login Successful
+            `;
+
+            redirecting = true;
+
+            // Redirect without allowing the login page
+            // to remain in the immediate browser history.
+
+            window.location.replace(destination);
+
+        } catch (error) {
+
+            redirecting = false;
+
+            clearAuthentication();
+
+            console.error(
+                'Login request failed:',
+                error
+            );
+
+            if (error instanceof TypeError) {
+
+                showError(
+                    'Unable to connect to the server. Please check your internet connection or try again later.'
+                );
+
+            } else {
+
+                showError(
+
+                    error.message ||
+
+                    'An unexpected error occurred. Please try again.'
+                );
+            }
+
+        } finally {
+
+            if (!redirecting) {
+
+                isAuthenticating = false;
+
+                loginInput.disabled = false;
+
+                passwordInput.disabled = false;
+
+                submitBtn.disabled = false;
+
+                submitBtn.innerHTML = `
+
+                    <i class="bi bi-box-arrow-in-right me-1"></i>
+
+                    Sign In
+                `;
+            }
+        }
     }
-});
+);
+
+
+// ==========================================
+// SWITCH ABOUT MODAL TO ACCOUNT GUIDE
+// ==========================================
+
+document.getElementById('openAccountGuideBtn')
+    .addEventListener('click', () => {
+
+        const aboutElement =
+            document.getElementById(
+                'aboutCollabNetModal'
+            );
+
+        const guideElement =
+            document.getElementById(
+                'accountGuideModal'
+            );
+
+        const aboutModal =
+            bootstrap.Modal.getOrCreateInstance(
+                aboutElement
+            );
+
+        const guideModal =
+            bootstrap.Modal.getOrCreateInstance(
+                guideElement
+            );
+
+        // Wait until the About modal closes
+        // before opening the account guide.
+
+        aboutElement.addEventListener(
+
+            'hidden.bs.modal',
+
+            () => {
+
+                guideModal.show();
+            },
+
+            {
+                once: true
+            }
+        );
+
+        aboutModal.hide();
+    });
+
 </script>
+
 </body>
 </html>
