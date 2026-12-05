@@ -1,0 +1,3437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CollabNet Portal - Dean Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CollabNet Theme -->
+    <link href="/assets/css/collabnet-theme.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .cn-main {
+            min-width: 0;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(
+                135deg,
+                #0d6efd,
+                #0a58ca
+            );
+            border-radius: 16px;
+            padding: 26px;
+            color: white;
+        }
+
+        .stat-card {
+            border-radius: 12px;
+            border-width: 2px;
+            height: 100%;
+        }
+
+        .stat-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background: #e7f1ff;
+            color: #0d6efd;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .student-table {
+            font-size: 0.82rem;
+        }
+
+        .student-table th {
+            white-space: nowrap;
+            font-size: 0.70rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 14px 12px;
+        }
+
+        .student-table td {
+            padding: 14px 12px;
+            vertical-align: middle;
+        }
+
+        .student-name {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .student-email {
+            font-size: 0.73rem;
+            color: #64748b;
+            overflow-wrap: anywhere;
+        }
+
+        .filter-label {
+            font-size: 0.70rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 9px;
+            font-size: 0.85rem;
+            min-height: 42px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 16px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            height: 100%;
+        }
+
+        .detail-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+        }
+
+        .mobile-menu-btn,
+        .sidebar-overlay {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .cn-sidebar {
+                position: fixed !important;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 260px;
+                z-index: 1050;
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                display: flex !important;
+                flex-direction: column;
+            }
+
+            .cn-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .cn-main {
+                width: 100% !important;
+                margin-left: 0 !important;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.5);
+                z-index: 1040;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .welcome-banner {
+                padding: 20px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 1.3rem;
+            }
+
+            .portal-title {
+                font-size: 0.95rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="sidebarOverlay"
+     class="sidebar-overlay">
+</div>
+
+<div class="cn-wrapper">
+
+    <!-- ======================================
+         SIDEBAR
+    ======================================= -->
+
+    <aside class="cn-sidebar"
+           id="deanSidebar">
+
+        <div class="cn-sidebar-brand
+                    d-flex align-items-center gap-2">
+
+            <i class="bi bi-diagram-3-fill text-primary"></i>
+
+            <span>CollabNet</span>
+        </div>
+
+        <div class="nav-label">
+            MAIN
+        </div>
+
+        <a href="/dean_dashboard.html"
+           id="dashboardLink"
+           class="nav-link active">
+
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+
+        </a>
+
+        <div class="nav-label">
+            MANAGEMENT
+        </div>
+
+        <a href="#studentManagement"
+           class="nav-link">
+
+            <i class="bi bi-people-fill"></i>
+            Student Accounts
+
+        </a>
+
+        <div class="nav-label">
+            DEPARTMENT
+        </div>
+
+        <div class="px-3 py-2">
+
+            <small class="text-white-50">
+                Selected Department
+            </small>
+
+            <div id="sidebarDepartment"
+                 class="text-white fw-semibold small mt-1">
+
+                Loading...
+
+            </div>
+
+        </div>
+
+        <a href="/dean_select_department.html"
+           class="nav-link">
+
+            <i class="bi bi-arrow-left-right"></i>
+            Switch Department
+
+        </a>
+
+        <div class="mt-auto p-3 border-top
+                    border-secondary border-opacity-25">
+
+            <small class="text-white-50 d-block"
+                   style="font-size: 0.7rem;">
+
+                Logged in as:
+
+            </small>
+
+            <div id="sidebarUser"
+                 class="fw-bold text-white text-truncate">
+
+                Dean
+
+            </div>
+
+            <span class="cn-badge cn-badge-success mt-1">
+
+                Dean
+
+            </span>
+
+        </div>
+
+    </aside>
+
+    <!-- ======================================
+         MAIN WORKSPACE
+    ======================================= -->
+
+    <div class="cn-main">
+
+        <!-- TOP BAR -->
+
+        <header class="cn-topbar">
+
+            <div class="d-flex align-items-center gap-2">
+
+                <button id="mobileMenuBtn"
+                        type="button"
+                        class="btn btn-outline-secondary
+                               btn-sm mobile-menu-btn"
+                        aria-label="Toggle navigation"
+                        aria-controls="deanSidebar"
+                        aria-expanded="false">
+
+                    <i class="bi bi-list fs-5"></i>
+
+                </button>
+
+                <i class="bi bi-diagram-3-fill
+                          fs-4 text-primary">
+                </i>
+
+                <span class="fw-bold fs-5
+                             text-dark portal-title">
+
+                    CollabNet Portal
+
+                </span>
+
+            </div>
+
+            <button id="logoutBtn"
+                    type="button"
+                    class="btn btn-outline-danger
+                           btn-sm fw-semibold">
+
+                <i class="bi bi-box-arrow-right me-1"></i>
+                Logout
+
+            </button>
+
+        </header>
+
+        <main class="cn-content">
+
+            <!-- WELCOME BANNER -->
+
+            <div class="welcome-banner shadow-sm mb-4">
+
+                <div class="d-flex flex-column flex-lg-row
+                            justify-content-between
+                            align-items-lg-center gap-3">
+
+                    <div>
+
+                        <span class="badge bg-white
+                                     bg-opacity-25 text-white
+                                     text-uppercase mb-2">
+
+                            <i class="bi bi-mortarboard-fill me-1"></i>
+                            OLLCF DEAN MANAGEMENT PORTAL
+
+                        </span>
+
+                        <h2 id="departmentHeader"
+                            class="fw-bold mb-2">
+
+                            Department Dashboard
+
+                        </h2>
+
+                        <p class="text-white-50 small mb-0">
+
+                            Manage student accounts, academic
+                            information, and account credentials.
+
+                        </p>
+
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <a href="/dean_select_department.html"
+                           class="btn btn-outline-light
+                                  btn-sm fw-semibold">
+
+                            <i class="bi bi-arrow-left-right me-1"></i>
+                            Switch Department
+
+                        </a>
+
+                        <button id="createStudentBtn"
+                                type="button"
+                                class="btn btn-light text-primary
+                                       btn-sm fw-bold"
+                                disabled>
+
+                            <i class="bi bi-person-plus-fill me-1"></i>
+                            Create Student
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ALERTS -->
+
+            <div id="alertContainer"
+                 aria-live="polite">
+            </div>
+
+            <!-- ==================================
+                 DASHBOARD STATISTICS
+            =================================== -->
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="card stat-card
+                                border-primary shadow-sm">
+
+                        <div class="card-body p-3">
+
+                            <div class="stat-label text-muted mb-2">
+                                Total Students
+                            </div>
+
+                            <div class="d-flex align-items-center
+                                        justify-content-between">
+
+                                <span id="totalStudents"
+                                      class="stat-number text-dark">
+
+                                    --
+
+                                </span>
+
+                                <div class="stat-icon bg-primary
+                                            bg-opacity-10 text-primary">
+
+                                    <i class="bi bi-people-fill"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="card stat-card
+                                border-success shadow-sm">
+
+                        <div class="card-body p-3">
+
+                            <div class="stat-label text-muted mb-2">
+                                Verified Students
+                            </div>
+
+                            <div class="d-flex align-items-center
+                                        justify-content-between">
+
+                                <span id="verifiedStudents"
+                                      class="stat-number text-dark">
+
+                                    --
+
+                                </span>
+
+                                <div class="stat-icon bg-success
+                                            bg-opacity-10 text-success">
+
+                                    <i class="bi bi-person-check-fill"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="card stat-card
+                                border-warning shadow-sm">
+
+                        <div class="card-body p-3">
+
+                            <div class="stat-label text-muted mb-2">
+                                Password Setup Pending
+                            </div>
+
+                            <div class="d-flex align-items-center
+                                        justify-content-between">
+
+                                <span id="temporaryAccounts"
+                                      class="stat-number text-dark">
+
+                                    --
+
+                                </span>
+
+                                <div class="stat-icon bg-warning
+                                            bg-opacity-10 text-warning">
+
+                                    <i class="bi bi-key-fill"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="card stat-card
+                                border-info shadow-sm">
+
+                        <div class="card-body p-3">
+
+                            <div class="stat-label text-muted mb-2">
+                                Password Ready
+                            </div>
+
+                            <div class="d-flex align-items-center
+                                        justify-content-between">
+
+                                <span id="passwordReadyAccounts"
+                                      class="stat-number text-dark">
+
+                                    --
+
+                                </span>
+
+                                <div class="stat-icon bg-info
+                                            bg-opacity-10 text-info">
+
+                                    <i class="bi bi-shield-check"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COURSE BREAKDOWN -->
+
+            <div class="cn-card p-3 p-md-4 mb-4">
+
+                <h6 class="fw-bold text-dark mb-3">
+
+                    <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+                    Students by Academic Program
+
+                </h6>
+
+                <div id="courseBreakdown"
+                     class="row g-3">
+
+                    <div class="text-muted small">
+                        Loading academic programs...
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ==================================
+                 STUDENT MANAGEMENT
+            =================================== -->
+
+            <div class="cn-card p-3 p-md-4"
+                 id="studentManagement">
+
+                <div class="d-flex flex-column flex-md-row
+                            justify-content-between
+                            align-items-md-center gap-3 mb-4">
+
+                    <div>
+
+                        <h5 class="fw-bold text-dark mb-1">
+
+                            <i class="bi bi-people-fill text-primary me-2"></i>
+                            Student Account Management
+
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+
+                            View and manage students in this department.
+
+                        </p>
+
+                    </div>
+
+                    <button id="refreshBtn"
+                            type="button"
+                            class="btn btn-outline-primary
+                                   btn-sm fw-semibold">
+
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+                        Refresh
+
+                    </button>
+
+                </div>
+
+                <!-- FILTERS -->
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="searchInput"
+                               class="filter-label">
+
+                            Search Student
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-white">
+
+                                <i class="bi bi-search"></i>
+
+                            </span>
+
+                            <input type="search"
+                                   id="searchInput"
+                                   class="form-control"
+                                   placeholder="Name, Student ID, email...">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="courseFilter"
+                               class="filter-label">
+
+                            Academic Program
+
+                        </label>
+
+                        <select id="courseFilter"
+                                class="form-select">
+
+                            <option value="">
+                                All Programs
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="yearFilter"
+                               class="filter-label">
+
+                            Year Level
+
+                        </label>
+
+                        <select id="yearFilter"
+                                class="form-select">
+
+                            <option value="">All Years</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="5th Year">5th Year</option>
+                            <option value="Unassigned">Unassigned</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="statusFilter"
+                               class="filter-label">
+
+                            Verification Status
+
+                        </label>
+
+                        <select id="statusFilter"
+                                class="form-select">
+
+                            <option value="">All Statuses</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Rejected">Rejected</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLE INFORMATION -->
+
+                <div class="d-flex justify-content-between
+                            align-items-center mb-3">
+
+                    <span id="studentCount"
+                          class="text-muted small"
+                          aria-live="polite">
+
+                        Loading students...
+
+                    </span>
+
+                    <button id="clearFiltersBtn"
+                            type="button"
+                            class="btn btn-sm btn-light
+                                   border fw-semibold">
+
+                        <i class="bi bi-funnel me-1"></i>
+                        Clear Filters
+
+                    </button>
+
+                </div>
+
+                <!-- STUDENT TABLE -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover
+                                  align-middle student-table mb-0">
+
+                        <thead class="table-light text-muted">
+
+                            <tr>
+
+                                <th>Student</th>
+                                <th>Student ID</th>
+                                <th>Program</th>
+                                <th>Year Level</th>
+                                <th>Status</th>
+                                <th>Password</th>
+                                <th class="text-end">Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTableBody">
+
+                            <tr>
+
+                                <td colspan="7"
+                                    class="text-center py-5">
+
+                                    <div class="spinner-border
+                                                spinner-border-sm
+                                                text-primary">
+                                    </div>
+
+                                    <span class="ms-2 text-muted">
+                                        Loading students...
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer class="text-center text-muted small py-4">
+
+                CollabNet Portal &copy;
+                <span id="currentYear"></span>
+
+                <br>
+
+                Our Lady of Lourdes College Foundation
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     CREATE / EDIT STUDENT MODAL
+=========================================== -->
+
+<div class="modal fade"
+     id="studentModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content shadow-lg">
+
+            <form id="studentForm">
+
+                <div class="modal-header">
+
+                    <h5 id="studentModalTitle"
+                        class="modal-title fw-bold">
+
+                        Create Student Account
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <div class="modal-body p-4">
+
+                    <div id="studentFormAlert"
+                         class="alert alert-danger small d-none"
+                         role="alert">
+                    </div>
+
+                    <input type="hidden"
+                           id="editingStudentId">
+
+                    <div class="alert alert-primary small">
+
+                        <i class="bi bi-building me-1"></i>
+
+                        Department:
+
+                        <strong id="formDepartmentName">
+                            --
+                        </strong>
+
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-12">
+
+                            <label for="fullName"
+                                   class="filter-label">
+
+                                Full Name *
+
+                            </label>
+
+                            <input type="text"
+                                   id="fullName"
+                                   class="form-control"
+                                   maxlength="100"
+                                   placeholder="Enter complete student name"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="studentId"
+                                   class="filter-label">
+
+                                Student ID *
+
+                            </label>
+
+                            <input type="text"
+                                   id="studentId"
+                                   class="form-control"
+                                   maxlength="50"
+                                   placeholder="Enter Student ID"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="studentEmail"
+                                   class="filter-label">
+
+                                Email Address *
+
+                            </label>
+
+                            <input type="email"
+                                   id="studentEmail"
+                                   class="form-control"
+                                   maxlength="100"
+                                   placeholder="student@example.com"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="studentCourse"
+                                   class="filter-label">
+
+                                Academic Program *
+
+                            </label>
+
+                            <select id="studentCourse"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Select Program
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="studentYear"
+                                   class="filter-label">
+
+                                Year Level
+
+                            </label>
+
+                            <select id="studentYear"
+                                    class="form-select">
+
+                                <option value="">
+                                    Select Year Level
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TEMPORARY PASSWORD -->
+
+                    <div id="temporaryPasswordSection"
+                         class="mt-3">
+
+                        <label for="temporaryPassword"
+                               class="filter-label">
+
+                            Temporary Password *
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="password"
+                                   id="temporaryPassword"
+                                   class="form-control"
+                                   minlength="8"
+                                   autocomplete="new-password"
+                                   placeholder="At least 8 characters">
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    id="toggleTemporaryPassword"
+                                    aria-label="Show or hide password">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <button type="button"
+                                id="generatePasswordBtn"
+                                class="btn btn-link btn-sm px-0 mt-1">
+
+                            <i class="bi bi-shuffle me-1"></i>
+                            Generate temporary password
+
+                        </button>
+
+                        <div class="alert alert-warning small mt-3 mb-0">
+
+                            <i class="bi bi-info-circle-fill me-1"></i>
+
+                            The student must change this temporary
+                            password during their first login.
+                            Provide it privately to the student.
+
+                        </div>
+
+                        <div class="small text-success mt-3">
+
+                            <i class="bi bi-check-circle-fill me-1"></i>
+
+                            The new student account will be
+                            automatically verified and approved.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary btn-sm"
+                            data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="saveStudentBtn"
+                            class="btn btn-primary btn-sm fw-bold px-4">
+
+                        Save Student
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     STUDENT DETAILS MODAL
+=========================================== -->
+
+<div class="modal fade"
+     id="detailsModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content shadow-lg">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title fw-bold">
+
+                    <i class="bi bi-person-vcard text-primary me-2"></i>
+                    Student Information
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4"
+                 id="detailsModalBody">
+
+                Loading student information...
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     RESET PASSWORD MODAL
+=========================================== -->
+
+<div class="modal fade"
+     id="resetPasswordModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content shadow-lg">
+
+            <form id="resetPasswordForm">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title fw-bold">
+
+                        <i class="bi bi-key-fill text-warning me-2"></i>
+                        Reset Temporary Password
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <div class="modal-body p-4">
+
+                    <div id="resetFormAlert"
+                         class="alert alert-danger small d-none"
+                         role="alert">
+                    </div>
+
+                    <input type="hidden"
+                           id="resetStudentUserId">
+
+                    <div class="detail-box mb-3">
+
+                        <div class="detail-label">
+                            Student Account
+                        </div>
+
+                        <div id="resetStudentName"
+                             class="detail-value">
+                            --
+                        </div>
+
+                        <small id="resetStudentNumber"
+                               class="text-muted">
+                            --
+                        </small>
+
+                    </div>
+
+                    <label for="newTemporaryPassword"
+                           class="filter-label">
+
+                        New Temporary Password *
+
+                    </label>
+
+                    <div class="input-group">
+
+                        <input type="password"
+                               id="newTemporaryPassword"
+                               class="form-control"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                id="toggleResetPassword"
+                                class="btn btn-outline-secondary"
+                                aria-label="Show or hide password">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <button type="button"
+                            id="generateResetPasswordBtn"
+                            class="btn btn-link btn-sm px-0 mt-1">
+
+                        <i class="bi bi-shuffle me-1"></i>
+                        Generate temporary password
+
+                    </button>
+
+                    <div class="alert alert-warning small mt-3 mb-0">
+
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+
+                        Resetting the password invalidates the
+                        current password. The student must change
+                        the new temporary password on their next login.
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary btn-sm"
+                            data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="confirmResetBtn"
+                            class="btn btn-warning btn-sm fw-bold">
+
+                        Confirm Password Reset
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script>
+
+// ==========================================
+// GLOBAL VARIABLES
+// ==========================================
+
+const $ = id => document.getElementById(id);
+
+let departmentId = null;
+let departmentName = '';
+let courses = [];
+let students = [];
+
+let searchTimer = null;
+let studentRequestId = 0;
+let detailRequestId = 0;
+
+let initialized = false;
+let refreshing = false;
+let savingStudent = false;
+let resettingPassword = false;
+
+const studentModal = new bootstrap.Modal(
+    $('studentModal')
+);
+
+const detailsModal = new bootstrap.Modal(
+    $('detailsModal')
+);
+
+const resetPasswordModal = new bootstrap.Modal(
+    $('resetPasswordModal')
+);
+
+
+// ==========================================
+// SAFE HTML OUTPUT
+// ==========================================
+
+function escapeHtml(value) {
+
+    return String(value ?? '').replace(
+        /[&<>"']/g,
+        character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]
+    );
+}
+
+
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
+function getToken() {
+
+    return localStorage.getItem('token');
+}
+
+
+function redirectToLogin() {
+
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+
+    sessionStorage.removeItem(
+        'dean_department_id'
+    );
+
+    sessionStorage.removeItem(
+        'dean_department_name'
+    );
+
+    window.location.replace('/index.html');
+}
+
+
+async function apiRequest(url, options = {}) {
+
+    const token = getToken();
+
+    if (!token) {
+
+        redirectToLogin();
+
+        throw new Error('Please log in again.');
+    }
+
+    const response = await fetch(url, {
+
+        ...options,
+
+        cache: 'no-store',
+
+        headers: {
+
+            'Accept': 'application/json',
+
+            'Content-Type': 'application/json',
+
+            ...(options.headers || {}),
+
+            'Authorization': `Bearer ${token}`
+        }
+    });
+
+    if (
+        response.status === 401 ||
+        response.status === 403
+    ) {
+
+        redirectToLogin();
+
+        throw new Error(
+            'Your session has expired or access was denied.'
+        );
+    }
+
+    let data;
+
+    try {
+
+        data = await response.json();
+
+    } catch (error) {
+
+        throw new Error(
+            'The server returned an invalid response.'
+        );
+    }
+
+    if (!response.ok || !data.success) {
+
+        const error = new Error(
+            data.message ||
+            data.error ||
+            'The request could not be completed.'
+        );
+
+        error.status = response.status;
+
+        throw error;
+    }
+
+    return data;
+}
+
+
+// ==========================================
+// ALERT HELPERS
+// ==========================================
+
+function showAlert(type, message) {
+
+    $('alertContainer').innerHTML = `
+
+        <div class="alert alert-${type}
+                    alert-dismissible fade show
+                    rounded-3 small mb-4"
+             role="alert">
+
+            ${escapeHtml(message)}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+
+        </div>
+    `;
+}
+
+
+function showFormError(id, message) {
+
+    $(id).textContent = message;
+
+    $(id).classList.remove('d-none');
+}
+
+
+function clearFormError(id) {
+
+    $(id).textContent = '';
+
+    $(id).classList.add('d-none');
+}
+
+
+// ==========================================
+// VALIDATE SELECTED DEPARTMENT
+// ==========================================
+
+function getSelectedDepartment() {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const rawId =
+        params.get('department_id') ||
+        sessionStorage.getItem(
+            'dean_department_id'
+        );
+
+    const id = Number(rawId);
+
+    if (
+        !Number.isSafeInteger(id) ||
+        id <= 0 ||
+        id > 2147483647
+    ) {
+
+        window.location.replace(
+            '/dean_select_department.html'
+        );
+
+        return false;
+    }
+
+    departmentId = id;
+
+    $('dashboardLink').href =
+        `/dean_dashboard.html?department_id=${id}`;
+
+    return true;
+}
+
+
+// ==========================================
+// VALIDATE DEAN SESSION
+// ==========================================
+
+async function validateDeanSession() {
+
+    const data = await apiRequest(
+        '/api/dean/health'
+    );
+
+    if (
+        !data.user ||
+        String(data.user.role).toLowerCase() !== 'dean'
+    ) {
+
+        redirectToLogin();
+
+        return false;
+    }
+
+    $('sidebarUser').textContent =
+        data.user.full_name || 'Dean';
+
+    return true;
+}
+
+
+// ==========================================
+// LOAD DEPARTMENT COURSES
+// ==========================================
+
+async function loadCourses() {
+
+    const data = await apiRequest(
+
+        `/api/dean/departments/${departmentId}/courses`
+    );
+
+    if (
+        !data.department ||
+        !Array.isArray(data.courses)
+    ) {
+
+        throw new Error(
+            'Invalid department information.'
+        );
+    }
+
+    departmentName =
+        data.department.department_name;
+
+    courses = data.courses;
+
+    $('departmentHeader').textContent =
+        departmentName;
+
+    $('sidebarDepartment').textContent =
+        departmentName;
+
+    $('formDepartmentName').textContent =
+        departmentName;
+
+    sessionStorage.setItem(
+        'dean_department_id',
+        String(departmentId)
+    );
+
+    sessionStorage.setItem(
+        'dean_department_name',
+        departmentName
+    );
+
+    populateCourseOptions();
+
+    $('createStudentBtn').disabled =
+        courses.length === 0;
+}
+
+
+// ==========================================
+// POPULATE COURSE DROPDOWNS
+// ==========================================
+
+function populateCourseOptions() {
+
+    const filterValue =
+        $('courseFilter').value;
+
+    $('courseFilter').replaceChildren(
+        new Option('All Programs', '')
+    );
+
+    $('studentCourse').replaceChildren(
+        new Option('Select Program', '')
+    );
+
+    courses.forEach(course => {
+
+        $('courseFilter').add(
+            new Option(
+                course.course_code,
+                course.course_id
+            )
+        );
+
+        $('studentCourse').add(
+            new Option(
+                `${course.course_code} - ${course.course_name}`,
+                course.course_id
+            )
+        );
+    });
+
+    if (
+        courses.some(
+            course =>
+                String(course.course_id) === filterValue
+        )
+    ) {
+
+        $('courseFilter').value =
+            filterValue;
+    }
+}
+
+
+// ==========================================
+// YEAR LEVEL OPTIONS
+// ==========================================
+
+function populateYearOptions(selectedYear = '') {
+
+    const selectedCourse = courses.find(
+        course =>
+            String(course.course_id) ===
+            $('studentCourse').value
+    );
+
+    const years = [
+        '1st Year',
+        '2nd Year',
+        '3rd Year',
+        '4th Year',
+        '5th Year'
+    ];
+
+    const allowedYears =
+        selectedCourse?.course_code === 'Midwifery'
+
+            ? years.slice(0, 2)
+
+            : years;
+
+    $('studentYear').replaceChildren(
+        new Option('Select Year Level', '')
+    );
+
+    allowedYears.forEach(year => {
+
+        $('studentYear').add(
+            new Option(year, year)
+        );
+    });
+
+    if (allowedYears.includes(selectedYear)) {
+
+        $('studentYear').value =
+            selectedYear;
+    }
+}
+
+
+// ==========================================
+// LOAD DASHBOARD STATISTICS
+// ==========================================
+
+async function loadStatistics() {
+
+    const data = await apiRequest(
+
+        `/api/dean/departments/${departmentId}/stats`
+    );
+
+    const stats = data.stats || {};
+
+    $('totalStudents').textContent =
+        stats.total_students ?? 0;
+
+    $('verifiedStudents').textContent =
+        stats.verified_students ?? 0;
+
+    $('temporaryAccounts').textContent =
+        stats.temporary_password_accounts ?? 0;
+
+    $('passwordReadyAccounts').textContent =
+        stats.password_ready_accounts ?? 0;
+
+    renderCourseBreakdown(
+        data.course_breakdown || []
+    );
+}
+
+
+// ==========================================
+// COURSE BREAKDOWN
+// ==========================================
+
+function renderCourseBreakdown(items) {
+
+    if (!items.length) {
+
+        $('courseBreakdown').innerHTML = `
+
+            <div class="text-muted small">
+
+                No academic programs available.
+
+            </div>
+        `;
+
+        return;
+    }
+
+    const total = items.reduce(
+
+        (sum, course) =>
+            sum + (Number(course.total_students) || 0),
+
+        0
+    );
+
+    $('courseBreakdown').innerHTML =
+        items.map(course => {
+
+            const count =
+                Number(course.total_students) || 0;
+
+            const percentage = total > 0
+
+                ? Math.round(count / total * 100)
+
+                : 0;
+
+            return `
+
+                <div class="col-md-6 col-xl-4">
+
+                    <div class="detail-box">
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center mb-2">
+
+                            <strong class="text-primary small">
+
+                                ${escapeHtml(course.course_code)}
+
+                            </strong>
+
+                            <span class="fw-bold text-dark">
+
+                                ${count}
+
+                            </span>
+
+                        </div>
+
+                        <div class="text-muted small mb-2">
+
+                            ${escapeHtml(course.course_name)}
+
+                        </div>
+
+                        <div class="progress"
+                             style="height: 7px;"
+                             role="progressbar"
+                             aria-valuenow="${percentage}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+
+                            <div class="progress-bar"
+                                 style="width: ${percentage}%">
+                            </div>
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            ${percentage}% of department students
+
+                        </small>
+
+                    </div>
+
+                </div>
+            `;
+
+        }).join('');
+}
+
+
+// ==========================================
+// LOAD STUDENTS WITH FILTERS
+// ==========================================
+
+async function loadStudents() {
+
+    if (!departmentId) return;
+
+    const requestId = ++studentRequestId;
+
+    const params = new URLSearchParams({
+
+        department_id: String(departmentId)
+    });
+
+    const search =
+        $('searchInput').value.trim();
+
+    const courseId =
+        $('courseFilter').value;
+
+    const yearLevel =
+        $('yearFilter').value;
+
+    const status =
+        $('statusFilter').value;
+
+    if (search) {
+
+        params.set('search', search);
+    }
+
+    if (courseId) {
+
+        params.set('course_id', courseId);
+    }
+
+    if (yearLevel) {
+
+        params.set('year_level', yearLevel);
+    }
+
+    if (status) {
+
+        params.set('status', status);
+    }
+
+    $('studentCount').textContent =
+        'Loading students...';
+
+    $('studentTableBody').innerHTML = `
+
+        <tr>
+
+            <td colspan="7"
+                class="text-center py-5">
+
+                <div class="spinner-border
+                            spinner-border-sm text-primary">
+                </div>
+
+                <span class="ms-2 text-muted">
+
+                    Loading students...
+
+                </span>
+
+            </td>
+
+        </tr>
+    `;
+
+    try {
+
+        const data = await apiRequest(
+
+            `/api/dean/students?${params.toString()}`
+        );
+
+        // Ignore outdated search requests.
+
+        if (requestId !== studentRequestId) {
+
+            return;
+        }
+
+        students = Array.isArray(data.students)
+
+            ? data.students
+
+            : [];
+
+        renderStudents();
+
+    } catch (error) {
+
+        if (requestId !== studentRequestId) {
+
+            return;
+        }
+
+        students = [];
+
+        $('studentCount').textContent =
+            'Unable to load students.';
+
+        $('studentTableBody').innerHTML = `
+
+            <tr>
+
+                <td colspan="7"
+                    class="text-center text-danger py-4">
+
+                    ${escapeHtml(error.message)}
+
+                </td>
+
+            </tr>
+        `;
+
+        throw error;
+    }
+}
+
+
+// ==========================================
+// STUDENT STATUS BADGES
+// ==========================================
+
+function verificationBadge(student) {
+
+    const status =
+        student.verification_status || 'Unassigned';
+
+    let color = 'secondary';
+
+    if (status === 'Approved') {
+
+        color = 'success';
+
+    } else if (status === 'Pending') {
+
+        color = 'warning';
+
+    } else if (status === 'Rejected') {
+
+        color = 'danger';
+    }
+
+    return `
+
+        <span class="badge bg-${color}
+                     bg-opacity-10 text-${color}
+                     border border-${color}
+                     border-opacity-25">
+
+            ${escapeHtml(status)}
+
+        </span>
+    `;
+}
+
+
+function passwordBadge(student) {
+
+    if (student.must_change_password === true) {
+
+        return `
+
+            <span class="badge bg-warning
+                         bg-opacity-10 text-dark
+                         border border-warning">
+
+                <i class="bi bi-key me-1"></i>
+                Setup Pending
+
+            </span>
+        `;
+    }
+
+    return `
+
+        <span class="badge bg-success
+                     bg-opacity-10 text-success
+                     border border-success
+                     border-opacity-25">
+
+            <i class="bi bi-check-circle me-1"></i>
+            Ready
+
+        </span>
+    `;
+}
+
+
+// ==========================================
+// STUDENT AVATAR INITIALS
+// ==========================================
+
+function getInitials(name) {
+
+    return String(name || 'Student')
+
+        .trim()
+
+        .split(/\s+/)
+
+        .slice(0, 2)
+
+        .map(word => word.charAt(0).toUpperCase())
+
+        .join('');
+}
+
+
+// ==========================================
+// RENDER STUDENT TABLE
+// ==========================================
+
+function renderStudents() {
+
+    $('studentCount').textContent =
+
+        `${students.length} student` +
+
+        `${students.length === 1 ? '' : 's'} found`;
+
+    if (!students.length) {
+
+        $('studentTableBody').innerHTML = `
+
+            <tr>
+
+                <td colspan="7">
+
+                    <div class="empty-state">
+
+                        <i class="bi bi-people d-block mb-3"></i>
+
+                        <h6 class="fw-bold text-dark">
+
+                            No students found
+
+                        </h6>
+
+                        <p class="small mb-0">
+
+                            Try changing the filters or
+                            create a new student account.
+
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        `;
+
+        return;
+    }
+
+    $('studentTableBody').innerHTML =
+        students.map(student => {
+
+            const id = Number(student.user_id);
+
+            if (
+                !Number.isSafeInteger(id) ||
+                id <= 0
+            ) {
+
+                return '';
+            }
+
+            return `
+
+                <tr>
+
+                    <td>
+
+                        <div class="d-flex
+                                    align-items-center gap-2">
+
+                            <div class="student-avatar">
+
+                                ${escapeHtml(
+                                    getInitials(student.full_name)
+                                )}
+
+                            </div>
+
+                            <div>
+
+                                <div class="student-name">
+
+                                    ${escapeHtml(student.full_name)}
+
+                                </div>
+
+                                <div class="student-email">
+
+                                    ${escapeHtml(student.email)}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="fw-semibold">
+
+                        ${escapeHtml(student.student_id || 'N/A')}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-primary
+                                     bg-opacity-10 text-primary">
+
+                            ${escapeHtml(student.course || 'N/A')}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        ${escapeHtml(
+                            student.year_level || 'Unassigned'
+                        )}
+
+                    </td>
+
+                    <td>
+
+                        ${verificationBadge(student)}
+
+                    </td>
+
+                    <td>
+
+                        ${passwordBadge(student)}
+
+                    </td>
+
+                    <td class="text-end">
+
+                        <div class="d-inline-flex gap-1">
+
+                            <button type="button"
+                                    class="btn btn-outline-info action-btn"
+                                    data-action="view"
+                                    data-id="${id}"
+                                    title="View Student"
+                                    aria-label="View Student">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary action-btn"
+                                    data-action="edit"
+                                    data-id="${id}"
+                                    title="Edit Student"
+                                    aria-label="Edit Student">
+
+                                <i class="bi bi-pencil-square"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-warning action-btn"
+                                    data-action="reset"
+                                    data-id="${id}"
+                                    title="Reset Password"
+                                    aria-label="Reset Password">
+
+                                <i class="bi bi-key"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            `;
+
+        }).join('');
+}
+
+
+// ==========================================
+// CREATE STUDENT MODAL
+// ==========================================
+
+function openCreateStudent() {
+
+    if (!initialized || !courses.length) {
+
+        return;
+    }
+
+    $('studentForm').reset();
+
+    clearFormError('studentFormAlert');
+
+    $('editingStudentId').value = '';
+
+    $('studentModalTitle').textContent =
+        'Create Student Account';
+
+    $('saveStudentBtn').textContent =
+        'Create Student Account';
+
+    $('temporaryPasswordSection')
+        .classList.remove('d-none');
+
+    $('temporaryPassword').required = true;
+
+    $('temporaryPassword').type = 'password';
+
+    $('studentYear').required = true;
+
+    populateYearOptions();
+
+    studentModal.show();
+}
+
+
+// ==========================================
+// EDIT STUDENT MODAL
+// ==========================================
+
+function openEditStudent(userId) {
+
+    const student = students.find(
+        item => Number(item.user_id) === userId
+    );
+
+    if (!student) {
+
+        showAlert(
+            'danger',
+            'Student account not found.'
+        );
+
+        return;
+    }
+
+    $('studentForm').reset();
+
+    clearFormError('studentFormAlert');
+
+    $('editingStudentId').value =
+        student.user_id;
+
+    $('studentModalTitle').textContent =
+        'Edit Student Information';
+
+    $('saveStudentBtn').textContent =
+        'Save Changes';
+
+    $('fullName').value =
+        student.full_name || '';
+
+    $('studentId').value =
+        student.student_id || '';
+
+    $('studentEmail').value =
+        student.email || '';
+
+    $('studentCourse').value =
+        String(student.course_id || '');
+
+    populateYearOptions(
+        student.year_level || ''
+    );
+
+    $('studentYear').required = false;
+
+    $('temporaryPassword').required = false;
+
+    $('temporaryPassword').value = '';
+
+    $('temporaryPasswordSection')
+        .classList.add('d-none');
+
+    studentModal.show();
+}
+
+
+// ==========================================
+// PASSWORD VALIDATION
+// ==========================================
+
+function validatePassword(password) {
+
+    return password.length >= 8 &&
+
+        new TextEncoder()
+            .encode(password).length <= 72;
+}
+
+
+// ==========================================
+// CREATE OR UPDATE STUDENT
+// ==========================================
+
+$('studentForm').addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (savingStudent) return;
+
+        clearFormError('studentFormAlert');
+
+        const editingId =
+            $('editingStudentId').value;
+
+        const isEditing =
+            Boolean(editingId);
+
+        const payload = {
+
+            department_id: departmentId,
+
+            course_id:
+                Number($('studentCourse').value),
+
+            full_name:
+                $('fullName').value.trim(),
+
+            student_id:
+                $('studentId').value.trim(),
+
+            email:
+                $('studentEmail').value
+                    .trim().toLowerCase(),
+
+            year_level:
+                $('studentYear').value
+        };
+
+        if (
+            !payload.full_name ||
+            !payload.student_id ||
+            !payload.email ||
+            !payload.course_id
+        ) {
+
+            showFormError(
+                'studentFormAlert',
+                'Please complete all required fields.'
+            );
+
+            return;
+        }
+
+        if (!isEditing) {
+
+            const password =
+                $('temporaryPassword').value;
+
+            if (!payload.year_level) {
+
+                showFormError(
+                    'studentFormAlert',
+                    'Please select a year level.'
+                );
+
+                return;
+            }
+
+            if (!validatePassword(password)) {
+
+                showFormError(
+                    'studentFormAlert',
+                    'Password must contain at least 8 characters and must not exceed 72 bytes.'
+                );
+
+                return;
+            }
+
+            payload.temporary_password =
+                password;
+
+            if (!window.confirm(
+                'Have you recorded the temporary password securely for the student?'
+            )) {
+
+                return;
+            }
+        }
+
+        const button =
+            $('saveStudentBtn');
+
+        const originalText =
+            button.textContent;
+
+        savingStudent = true;
+
+        button.disabled = true;
+
+        button.textContent = 'Saving...';
+
+        try {
+
+            const endpoint = isEditing
+
+                ? `/api/dean/students/${editingId}`
+
+                : '/api/dean/students';
+
+            const data = await apiRequest(
+                endpoint,
+                {
+
+                    method: isEditing
+                        ? 'PUT'
+                        : 'POST',
+
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            studentModal.hide();
+
+            $('studentForm').reset();
+
+            showAlert(
+                'success',
+                data.message ||
+                'Student account saved successfully.'
+            );
+
+            await refreshAfterMutation();
+
+        } catch (error) {
+
+            showFormError(
+                'studentFormAlert',
+                error.message
+            );
+
+        } finally {
+
+            savingStudent = false;
+
+            button.disabled = false;
+
+            button.textContent =
+                originalText;
+        }
+    }
+);
+
+
+// ==========================================
+// VIEW STUDENT DETAILS
+// ==========================================
+
+async function openStudentDetails(userId) {
+
+    const requestId = ++detailRequestId;
+
+    $('detailsModalBody').innerHTML = `
+
+        <div class="text-center py-5">
+
+            <div class="spinner-border text-primary"></div>
+
+            <p class="text-muted small mt-3">
+
+                Loading student information...
+
+            </p>
+
+        </div>
+    `;
+
+    detailsModal.show();
+
+    try {
+
+        const data = await apiRequest(
+
+            `/api/dean/students/${userId}?department_id=${departmentId}`
+        );
+
+        if (requestId !== detailRequestId) {
+
+            return;
+        }
+
+        const student = data.student;
+
+        const stats = data.stats || {};
+
+        if (!student) {
+
+            throw new Error(
+                'Student information was not found.'
+            );
+        }
+
+        const fields = [
+
+            ['Student ID', student.student_id],
+
+            ['Email Address', student.email],
+
+            ['Academic Department', student.department_name],
+
+            ['Academic Program', student.course_name],
+
+            ['Year Level', student.year_level || 'Unassigned'],
+
+            ['Verification Status', student.verification_status],
+
+            [
+                'Password Status',
+                student.must_change_password
+                    ? 'Password Change Required'
+                    : 'Ready'
+            ],
+
+            [
+                'Account Created',
+                formatDate(student.created_at)
+            ]
+        ];
+
+        $('detailsModalBody').innerHTML = `
+
+            <div class="d-flex align-items-center
+                        gap-3 mb-4">
+
+                <div class="student-avatar"
+                     style="width: 65px;
+                            height: 65px;
+                            font-size: 1.4rem;">
+
+                    ${escapeHtml(
+                        getInitials(student.full_name)
+                    )}
+
+                </div>
+
+                <div>
+
+                    <h5 class="fw-bold text-dark mb-1">
+
+                        ${escapeHtml(student.full_name)}
+
+                    </h5>
+
+                    ${verificationBadge(student)}
+
+                </div>
+
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                ${fields.map(([label, value]) => `
+
+                    <div class="col-md-6">
+
+                        <div class="detail-box">
+
+                            <div class="detail-label">
+
+                                ${escapeHtml(label)}
+
+                            </div>
+
+                            <div class="detail-value">
+
+                                ${escapeHtml(value || 'N/A')}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `).join('')}
+
+            </div>
+
+            <h6 class="fw-bold text-dark mb-3">
+
+                <i class="bi bi-calendar-check
+                          text-primary me-2">
+                </i>
+
+                Community Extension Records
+
+            </h6>
+
+            <div class="row g-3">
+
+                ${[
+                    [
+                        'Joined Activities',
+                        stats.joined_activities ?? 0
+                    ],
+                    [
+                        'Total Rendered Hours',
+                        stats.total_hours ?? 0
+                    ],
+                    [
+                        'Completed Activities',
+                        stats.completed_activities ?? 0
+                    ],
+                    [
+                        'Certificates Issued',
+                        stats.certificates_issued ?? 0
+                    ]
+                ].map(([label, value]) => `
+
+                    <div class="col-6">
+
+                        <div class="detail-box">
+
+                            <div class="detail-label">
+
+                                ${escapeHtml(label)}
+
+                            </div>
+
+                            <div class="fs-4 fw-bold text-primary">
+
+                                ${escapeHtml(value)}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `).join('')}
+
+            </div>
+        `;
+
+    } catch (error) {
+
+        if (requestId !== detailRequestId) {
+
+            return;
+        }
+
+        $('detailsModalBody').innerHTML = `
+
+            <div class="alert alert-danger small">
+
+                ${escapeHtml(error.message)}
+
+            </div>
+        `;
+    }
+}
+
+
+// ==========================================
+// DATE FORMATTING
+// ==========================================
+
+function formatDate(value) {
+
+    if (!value) return 'N/A';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+
+        return 'N/A';
+    }
+
+    return date.toLocaleDateString(
+        'en-PH',
+        {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        }
+    );
+}
+
+
+// ==========================================
+// RESET PASSWORD MODAL
+// ==========================================
+
+function openResetPassword(userId) {
+
+    const student = students.find(
+        item => Number(item.user_id) === userId
+    );
+
+    if (!student) {
+
+        showAlert(
+            'danger',
+            'Student account not found.'
+        );
+
+        return;
+    }
+
+    $('resetPasswordForm').reset();
+
+    clearFormError('resetFormAlert');
+
+    $('resetStudentUserId').value =
+        student.user_id;
+
+    $('resetStudentName').textContent =
+        student.full_name;
+
+    $('resetStudentNumber').textContent =
+        student.student_id || 'N/A';
+
+    $('newTemporaryPassword').type =
+        'password';
+
+    resetPasswordModal.show();
+}
+
+
+// ==========================================
+// SUBMIT PASSWORD RESET
+// ==========================================
+
+$('resetPasswordForm').addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (resettingPassword) return;
+
+        clearFormError('resetFormAlert');
+
+        const userId =
+            $('resetStudentUserId').value;
+
+        const password =
+            $('newTemporaryPassword').value;
+
+        if (!validatePassword(password)) {
+
+            showFormError(
+                'resetFormAlert',
+                'Password must contain at least 8 characters and must not exceed 72 bytes.'
+            );
+
+            return;
+        }
+
+        if (!window.confirm(
+            'Reset this student password? Make sure the new temporary password has been recorded securely.'
+        )) {
+
+            return;
+        }
+
+        const button =
+            $('confirmResetBtn');
+
+        resettingPassword = true;
+
+        button.disabled = true;
+
+        button.textContent =
+            'Resetting...';
+
+        try {
+
+            const data = await apiRequest(
+
+                `/api/dean/students/${userId}/reset-password`,
+
+                {
+
+                    method: 'POST',
+
+                    body: JSON.stringify({
+
+                        department_id: departmentId,
+
+                        temporary_password: password
+                    })
+                }
+            );
+
+            resetPasswordModal.hide();
+
+            $('resetPasswordForm').reset();
+
+            showAlert(
+
+                'success',
+
+                data.message ||
+                'Temporary password reset successfully.'
+            );
+
+            await refreshAfterMutation();
+
+        } catch (error) {
+
+            showFormError(
+                'resetFormAlert',
+                error.message
+            );
+
+        } finally {
+
+            resettingPassword = false;
+
+            button.disabled = false;
+
+            button.textContent =
+                'Confirm Password Reset';
+        }
+    }
+);
+
+
+// ==========================================
+// SECURE PASSWORD GENERATOR
+// ==========================================
+
+function generatePassword(length = 16) {
+
+    const characters =
+
+        'ABCDEFGHJKLMNPQRSTUVWXYZ' +
+
+        'abcdefghijkmnopqrstuvwxyz' +
+
+        '23456789!@#$%';
+
+    let password = '';
+
+    const limit =
+        Math.floor(256 / characters.length) *
+        characters.length;
+
+    while (password.length < length) {
+
+        const random = new Uint8Array(32);
+
+        window.crypto.getRandomValues(random);
+
+        for (const value of random) {
+
+            if (value >= limit) continue;
+
+            password += characters[
+                value % characters.length
+            ];
+
+            if (password.length === length) {
+
+                break;
+            }
+        }
+    }
+
+    return password;
+}
+
+
+// ==========================================
+// SHOW / HIDE PASSWORD
+// ==========================================
+
+function togglePassword(inputId, buttonId) {
+
+    const input = $(inputId);
+
+    const button = $(buttonId);
+
+    const isHidden =
+        input.type === 'password';
+
+    input.type =
+        isHidden ? 'text' : 'password';
+
+    button.innerHTML = isHidden
+
+        ? '<i class="bi bi-eye-slash"></i>'
+
+        : '<i class="bi bi-eye"></i>';
+}
+
+
+function generateInto(inputId, buttonId) {
+
+    try {
+
+        $(inputId).value =
+            generatePassword();
+
+        $(inputId).type = 'text';
+
+        $(buttonId).innerHTML =
+            '<i class="bi bi-eye-slash"></i>';
+
+    } catch (error) {
+
+        showAlert(
+            'danger',
+            'Unable to generate a password. Please enter one manually.'
+        );
+    }
+}
+
+
+// ==========================================
+// REFRESH AFTER ACCOUNT CHANGES
+// ==========================================
+
+async function refreshAfterMutation() {
+
+    const results = await Promise.allSettled([
+
+        loadStatistics(),
+
+        loadStudents()
+    ]);
+
+    if (
+        results.some(
+            result => result.status === 'rejected'
+        )
+    ) {
+
+        showAlert(
+            'warning',
+            'The account change was saved, but some dashboard information could not be refreshed. Click Refresh.'
+        );
+    }
+}
+
+
+// ==========================================
+// REFRESH DASHBOARD
+// ==========================================
+
+async function refreshDashboard() {
+
+    if (refreshing) return;
+
+    refreshing = true;
+
+    $('refreshBtn').disabled = true;
+
+    try {
+
+        if (!initialized) {
+
+            await initializeDashboard();
+
+            return;
+        }
+
+        await loadCourses();
+
+        await Promise.all([
+
+            loadStatistics(),
+
+            loadStudents()
+        ]);
+
+    } catch (error) {
+
+        showAlert(
+            'danger',
+            error.message
+        );
+
+    } finally {
+
+        refreshing = false;
+
+        $('refreshBtn').disabled = false;
+    }
+}
+
+
+// ==========================================
+// MOBILE SIDEBAR
+// ==========================================
+
+function toggleSidebar(forceState) {
+
+    const sidebar = $('deanSidebar');
+
+    const isOpen =
+        typeof forceState === 'boolean'
+
+            ? forceState
+
+            : !sidebar.classList.contains(
+                'mobile-open'
+            );
+
+    sidebar.classList.toggle(
+        'mobile-open',
+        isOpen
+    );
+
+    $('sidebarOverlay').classList.toggle(
+        'active',
+        isOpen
+    );
+
+    $('mobileMenuBtn').setAttribute(
+        'aria-expanded',
+        String(isOpen)
+    );
+}
+
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+
+$('createStudentBtn').addEventListener(
+    'click',
+    openCreateStudent
+);
+
+
+$('refreshBtn').addEventListener(
+    'click',
+    refreshDashboard
+);
+
+
+$('studentCourse').addEventListener(
+    'change',
+    () => {
+
+        populateYearOptions(
+            $('studentYear').value
+        );
+    }
+);
+
+
+$('studentTableBody').addEventListener(
+    'click',
+    event => {
+
+        const button = event.target.closest(
+            'button[data-action]'
+        );
+
+        if (!button) return;
+
+        const userId =
+            Number(button.dataset.id);
+
+        if (!Number.isSafeInteger(userId)) {
+
+            return;
+        }
+
+        switch (button.dataset.action) {
+
+            case 'view':
+
+                openStudentDetails(userId);
+
+                break;
+
+            case 'edit':
+
+                openEditStudent(userId);
+
+                break;
+
+            case 'reset':
+
+                openResetPassword(userId);
+
+                break;
+        }
+    }
+);
+
+
+function applyFilters() {
+
+    if (!initialized) return;
+
+    clearTimeout(searchTimer);
+
+    loadStudents().catch(error => {
+
+        showAlert(
+            'danger',
+            error.message
+        );
+    });
+}
+
+
+$('searchInput').addEventListener(
+    'input',
+    () => {
+
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(
+            applyFilters,
+            350
+        );
+    }
+);
+
+
+[
+    'courseFilter',
+    'yearFilter',
+    'statusFilter'
+].forEach(id => {
+
+    $(id).addEventListener(
+        'change',
+        applyFilters
+    );
+});
+
+
+$('clearFiltersBtn').addEventListener(
+    'click',
+    () => {
+
+        $('searchInput').value = '';
+
+        $('courseFilter').value = '';
+
+        $('yearFilter').value = '';
+
+        $('statusFilter').value = '';
+
+        applyFilters();
+    }
+);
+
+
+$('toggleTemporaryPassword').addEventListener(
+    'click',
+    () => {
+
+        togglePassword(
+            'temporaryPassword',
+            'toggleTemporaryPassword'
+        );
+    }
+);
+
+
+$('toggleResetPassword').addEventListener(
+    'click',
+    () => {
+
+        togglePassword(
+            'newTemporaryPassword',
+            'toggleResetPassword'
+        );
+    }
+);
+
+
+$('generatePasswordBtn').addEventListener(
+    'click',
+    () => {
+
+        generateInto(
+            'temporaryPassword',
+            'toggleTemporaryPassword'
+        );
+    }
+);
+
+
+$('generateResetPasswordBtn').addEventListener(
+    'click',
+    () => {
+
+        generateInto(
+            'newTemporaryPassword',
+            'toggleResetPassword'
+        );
+    }
+);
+
+
+$('studentModal').addEventListener(
+    'hidden.bs.modal',
+    () => {
+
+        $('temporaryPassword').value = '';
+
+        $('temporaryPassword').type = 'password';
+
+        $('toggleTemporaryPassword').innerHTML =
+            '<i class="bi bi-eye"></i>';
+
+        clearFormError('studentFormAlert');
+    }
+);
+
+
+$('resetPasswordModal').addEventListener(
+    'hidden.bs.modal',
+    () => {
+
+        $('newTemporaryPassword').value = '';
+
+        $('newTemporaryPassword').type =
+            'password';
+
+        $('toggleResetPassword').innerHTML =
+            '<i class="bi bi-eye"></i>';
+
+        clearFormError('resetFormAlert');
+    }
+);
+
+
+$('detailsModal').addEventListener(
+    'hidden.bs.modal',
+    () => {
+
+        detailRequestId++;
+
+        $('detailsModalBody').replaceChildren();
+    }
+);
+
+
+$('mobileMenuBtn').addEventListener(
+    'click',
+    () => toggleSidebar()
+);
+
+
+$('sidebarOverlay').addEventListener(
+    'click',
+    () => toggleSidebar(false)
+);
+
+
+document.addEventListener(
+    'keydown',
+    event => {
+
+        if (event.key === 'Escape') {
+
+            toggleSidebar(false);
+        }
+    }
+);
+
+
+$('logoutBtn').addEventListener(
+    'click',
+    () => {
+
+        if (window.confirm(
+            'Are you sure you want to log out?'
+        )) {
+
+            redirectToLogin();
+        }
+    }
+);
+
+
+// ==========================================
+// INITIALIZE DASHBOARD
+// ==========================================
+
+async function initializeDashboard() {
+
+    $('currentYear').textContent =
+        new Date().getFullYear();
+
+    $('createStudentBtn').disabled = true;
+
+    try {
+
+        if (!getToken()) {
+
+            redirectToLogin();
+
+            return;
+        }
+
+        if (!getSelectedDepartment()) {
+
+            return;
+        }
+
+        const authorized =
+            await validateDeanSession();
+
+        if (!authorized) return;
+
+        await loadCourses();
+
+        await Promise.all([
+
+            loadStatistics(),
+
+            loadStudents()
+        ]);
+
+        initialized = true;
+
+    } catch (error) {
+
+        initialized = false;
+
+        $('createStudentBtn').disabled = true;
+
+        if (error.status === 404) {
+
+            window.location.replace(
+                '/dean_select_department.html'
+            );
+
+            return;
+        }
+
+        showAlert(
+            'danger',
+            error.message ||
+            'Unable to initialize the Dean dashboard.'
+        );
+
+        $('studentCount').textContent =
+            'Dashboard loading failed.';
+
+        $('studentTableBody').innerHTML = `
+
+            <tr>
+
+                <td colspan="7"
+                    class="text-center text-muted py-5">
+
+                    Unable to load the dashboard.
+                    Click Refresh to try again.
+
+                </td>
+
+            </tr>
+        `;
+    }
+}
+
+
+document.addEventListener(
+    'DOMContentLoaded',
+    initializeDashboard
+);
+
+</script>
+
+</body>
+</html>
