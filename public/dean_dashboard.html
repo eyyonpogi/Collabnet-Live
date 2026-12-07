@@ -844,7 +844,22 @@
                                 </td>
 
                             </tr>
+<!-- STUDENT PAGINATION -->
+<div id="studentPagination"
+     class="d-flex flex-wrap justify-content-between
+            align-items-center gap-3 mt-3 pt-3 border-top">
 
+    <small id="paginationInfo" class="text-muted">
+        Showing 0 students
+    </small>
+
+    <nav aria-label="Student directory pagination">
+        <ul id="paginationButtons"
+            class="pagination pagination-sm mb-0">
+        </ul>
+    </nav>
+
+</div>
                         </tbody>
 
                     </table>
@@ -1323,6 +1338,10 @@ let departmentId = null;
 let departmentName = '';
 let courses = [];
 let students = [];
+
+// Pagination
+const STUDENTS_PER_PAGE = 10;
+let currentPage = 1;
 
 let searchTimer = null;
 let studentRequestId = 0;
@@ -2064,14 +2083,172 @@ function getInitials(name) {
 // ==========================================
 // RENDER STUDENT TABLE
 // ==========================================
+// ==========================================
+// STUDENT PAGINATION
+// ==========================================
 
+function renderPagination() {
+
+    const total = students.length;
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(total / STUDENTS_PER_PAGE)
+    );
+
+    const start = total === 0
+        ? 0
+        : (currentPage - 1) * STUDENTS_PER_PAGE + 1;
+
+    const end = Math.min(
+        currentPage * STUDENTS_PER_PAGE,
+        total
+    );
+
+    const pagination = $('paginationButtons');
+
+    $('paginationInfo').textContent =
+        `Showing ${start}–${end} of ${total} students`;
+
+    pagination.replaceChildren();
+
+    if (totalPages <= 1) {
+        return;
+    }
+
+    function addButton(label, page, disabled = false, active = false) {
+
+        const item = document.createElement('li');
+
+        item.className =
+            'page-item' +
+            (disabled ? ' disabled' : '') +
+            (active ? ' active' : '');
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'page-link';
+        button.textContent = label;
+        button.disabled = disabled || active;
+
+        if (active) {
+            button.setAttribute('aria-current', 'page');
+        }
+
+        button.addEventListener('click', () => {
+
+            if (page < 1 || page > totalPages) {
+                return;
+            }
+
+            currentPage = page;
+
+            renderStudents();
+        });
+
+        item.appendChild(button);
+        pagination.appendChild(item);
+    }
+
+    // Previous button
+
+    addButton(
+        'Previous',
+        currentPage - 1,
+        currentPage === 1
+    );
+
+    // Limit visible page numbers
+
+    const visiblePages = 5;
+
+    let startPage = Math.max(
+        1,
+        currentPage - Math.floor(visiblePages / 2)
+    );
+
+    let endPage = Math.min(
+        totalPages,
+        startPage + visiblePages - 1
+    );
+
+    startPage = Math.max(
+        1,
+        endPage - visiblePages + 1
+    );
+
+    // First page shortcut
+
+    if (startPage > 1) {
+
+        addButton('1', 1);
+
+        if (startPage > 2) {
+            addButton('…', 0, true);
+        }
+    }
+
+    // Page numbers
+
+    for (let page = startPage; page <= endPage; page++) {
+
+        addButton(
+            String(page),
+            page,
+            false,
+            page === currentPage
+        );
+    }
+
+    // Last page shortcut
+
+    if (endPage < totalPages) {
+
+        if (endPage < totalPages - 1) {
+            addButton('…', 0, true);
+        }
+
+        addButton(
+            String(totalPages),
+            totalPages
+        );
+    }
+
+    // Next button
+
+    addButton(
+        'Next',
+        currentPage + 1,
+        currentPage === totalPages
+    );
+}
 function renderStudents() {
 
+    const totalStudents = students.length;
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(totalStudents / STUDENTS_PER_PAGE)
+    );
+
+    currentPage = Math.min(
+        Math.max(1, currentPage),
+        totalPages
+    );
+
+    const startIndex =
+        (currentPage - 1) * STUDENTS_PER_PAGE;
+
+    const paginatedStudents = students.slice(
+        startIndex,
+        startIndex + STUDENTS_PER_PAGE
+    );
+
     $('studentCount').textContent =
+        `${totalStudents} student${totalStudents === 1 ? '' : 's'} found`;
 
-        `${students.length} student` +
-
-        `${students.length === 1 ? '' : 's'} found`;
+    renderPagination(); 
 
     if (!students.length) {
 
@@ -2109,7 +2286,7 @@ function renderStudents() {
     }
 
     $('studentTableBody').innerHTML =
-        students.map(student => {
+    paginatedStudents.map(student => {
 
             const id = Number(student.user_id);
 
