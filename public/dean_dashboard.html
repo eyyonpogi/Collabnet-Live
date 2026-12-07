@@ -1487,32 +1487,39 @@ async function apiRequest(url, options = {}) {
 // ==========================================
 
 function showAlert(type, message) {
+    const titles = {
+        success: 'Action Successful',
+        danger: 'Action Failed',
+        warning: 'Attention Required',
+        info: 'CollabNet Notice'
+    };
 
-    $('alertContainer').innerHTML = `
-
-        <div class="alert alert-${type}
-                    alert-dismissible fade show
-                    rounded-3 small mb-4"
-             role="alert">
-
-            ${escapeHtml(message)}
-
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Close">
-            </button>
-
-        </div>
-    `;
+    window.showPopupModal(
+        message,
+        null,
+        {
+            type: type,
+            title: titles[type] || 'CollabNet Notice',
+            confirmText: 'OK'
+        }
+    );
 }
 
 
 function showFormError(id, message) {
-
     $(id).textContent = message;
 
     $(id).classList.remove('d-none');
+
+    window.showPopupModal(
+        message,
+        null,
+        {
+            type: 'danger',
+            title: 'Action Required',
+            confirmText: 'Try Again'
+        }
+    );
 }
 
 
@@ -2617,12 +2624,19 @@ $('studentForm').addEventListener(
             payload.temporary_password =
                 password;
 
-            if (!window.confirm(
-                'Have you recorded the temporary password securely for the student?'
-            )) {
+            const confirmed = await window.showConfirmModal(
+    'Have you recorded the temporary password securely for the student?\n\nThe student must change this password during their first login.',
+    {
+        title: 'Confirm Student Account',
+        type: 'warning',
+        confirmText: 'Create Account',
+        cancelText: 'Cancel'
+    }
+);
 
-                return;
-            }
+if (!confirmed || savingStudent) {
+    return;
+}
         }
 
         const button =
@@ -2993,12 +3007,19 @@ $('resetPasswordForm').addEventListener(
             return;
         }
 
-        if (!window.confirm(
-            'Reset this student password? Make sure the new temporary password has been recorded securely.'
-        )) {
+const confirmed = await window.showConfirmModal(
+    'Reset this student password?\n\nThe current password will no longer work. Make sure the new temporary password has been recorded securely.',
+    {
+        title: 'Confirm Password Reset',
+        type: 'warning',
+        confirmText: 'Reset Password',
+        cancelText: 'Cancel'
+    }
+);
 
-            return;
-        }
+if (!confirmed || resettingPassword) {
+    return;
+}
 
         const button =
             $('confirmResetBtn');
@@ -3508,17 +3529,35 @@ document.addEventListener(
 
 $('logoutBtn').addEventListener(
     'click',
-    () => {
+    async () => {
 
-        if (window.confirm(
-            'Are you sure you want to log out?'
-        )) {
+        const button = $('logoutBtn');
 
-            redirectToLogin();
+        if (button.disabled) return;
+
+        button.disabled = true;
+
+        try {
+            const confirmed =
+                await window.showConfirmModal(
+                    'Are you sure you want to log out of your Dean account?',
+                    {
+                        title: 'Confirm Logout',
+                        type: 'logout',
+                        confirmText: 'Yes, Logout',
+                        cancelText: 'Cancel'
+                    }
+                );
+
+            if (confirmed) {
+                redirectToLogin();
+            }
+
+        } finally {
+            button.disabled = false;
         }
     }
 );
-
 
 // ==========================================
 // INITIALIZE DASHBOARD
