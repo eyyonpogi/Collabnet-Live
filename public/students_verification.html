@@ -1,65 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Verification - CollabNet Admin</title>
+    <title>Student Records - CollabNet Admin</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="/assets/css/collabnet-theme.css" rel="stylesheet">
+
+    <style>
+        .student-stat {
+            padding: 20px;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .student-avatar {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e8f0ff;
+            color: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .readonly-notice {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            color: #1e40af;
+            padding: 15px 18px;
+        }
+
+        .student-table th {
+            white-space: nowrap;
+            font-size: .75rem;
+        }
+
+        .student-table td {
+            font-size: .875rem;
+            vertical-align: middle;
+        }
+
+        .detail-label {
+            font-size: .7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #1e293b;
+            overflow-wrap: anywhere;
+        }
+
+        .filter-control {
+            min-width: 150px;
+        }
+
+        .search-control {
+            min-width: 240px;
+        }
+
+        @media (max-width: 768px) {
+            .filter-control,
+            .search-control {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="cn-wrapper">
-    <!-- Sidebar Navigation -->
+
+    <!-- SIDEBAR -->
     <aside class="cn-sidebar">
+
         <div class="cn-sidebar-brand d-flex align-items-center gap-2">
             <i class="bi bi-diagram-3-fill text-primary"></i>
             <span>CollabNet</span>
         </div>
-        
+
         <div class="nav-label">MAIN</div>
-        <a href="/admin_dashboard.html" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
-        
+
+        <a href="/admin_dashboard.html" class="nav-link">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+
         <div class="nav-label">MANAGEMENT</div>
-        <a href="/agencies.html" class="nav-link"><i class="bi bi-building"></i> Partner Agencies</a>
-        <a href="/partnerships.html" class="nav-link"><i class="bi bi-file-earmark-text"></i> Partnerships & MOAs</a>
-        <a href="/students_verification.html" class="nav-link active"><i class="bi bi-person-check"></i> Student Verification</a>
-        <a href="/attendance_audit.html" class="nav-link"><i class="bi bi-award"></i> Attendance & Certificates</a>
-        
+
+        <a href="/agencies.html" class="nav-link">
+            <i class="bi bi-building"></i>
+            Partner Agencies
+        </a>
+
+        <a href="/partnerships.html" class="nav-link">
+            <i class="bi bi-file-earmark-text"></i>
+            Partnerships & MOAs
+        </a>
+
+        <a href="/students_verification.html" class="nav-link active">
+            <i class="bi bi-people"></i>
+            Student Records
+        </a>
+
+        <a href="/attendance_audit.html" class="nav-link">
+            <i class="bi bi-award"></i>
+            Attendance & Certificates
+        </a>
+
         <div class="nav-label">PROGRAMS</div>
-        <a href="/activities_manage.html" class="nav-link"><i class="bi bi-calendar-event"></i> Extension Activities</a>
+
+        <a href="/activities_manage.html" class="nav-link">
+            <i class="bi bi-calendar-event"></i>
+            Extension Activities
+        </a>
 
         <div class="mt-auto p-3 border-top border-secondary border-opacity-25">
-            <small class="text-muted d-block" style="font-size: 0.7rem;">Logged in as:</small>
-            <div class="fw-bold text-white text-truncate">Extension Director</div>
-            <span class="cn-badge cn-badge-success mt-1">Admin</span>
+            <small class="text-muted d-block" style="font-size: .7rem;">
+                Logged in as:
+            </small>
+
+            <div id="sidebarUserName" class="fw-bold text-white text-truncate">
+                Extension Director
+            </div>
+
+            <span id="sidebarRole" class="cn-badge cn-badge-success mt-1">
+                Admin
+            </span>
         </div>
+
     </aside>
 
-    <!-- Main Workspace -->
+    <!-- MAIN WORKSPACE -->
     <div class="cn-main">
+
         <header class="cn-topbar">
             <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-diagram-3-fill fs-4 text-primary"></i>
-                <span class="fw-bold fs-5 text-dark">CollabNet Portal</span>
+                <span class="fw-bold fs-5 text-dark">
+                    CollabNet Portal
+                </span>
             </div>
+
             <button id="logoutBtn" class="btn btn-outline-danger btn-sm fw-semibold">
-                <i class="bi bi-box-arrow-right me-1"></i> Logout
+                <i class="bi bi-box-arrow-right me-1"></i>
+                Logout
             </button>
         </header>
 
         <main class="cn-content">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                 <div>
-                    <h3 class="fw-bold mb-1 text-dark">Student Account Verification</h3>
-                    <p class="text-muted small mb-0">Inspect registered student records and School ID / COR attachments before granting portal access.</p>
+                    <h3 class="fw-bold mb-1 text-dark">
+                        Student Records
+                    </h3>
+
+                    <p class="text-muted small mb-0">
+                        Browse and inspect registered student volunteer accounts.
+                    </p>
                 </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <select id="studentCourseFilter" class="form-select form-select-sm" style="width: 170px;" onchange="applyStudentFilters()">
+
+                <button id="refreshBtn" class="btn btn-outline-primary btn-sm fw-semibold">
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                    Refresh Records
+                </button>
+            </div>
+
+            <!-- READ-ONLY NOTICE -->
+            <div class="readonly-notice d-flex align-items-start gap-3 mb-4">
+
+                <i class="bi bi-shield-lock-fill fs-4"></i>
+
+                <div>
+                    <div class="fw-bold mb-1">
+                        Read-Only Student Directory
+                    </div>
+
+                    <div class="small">
+                        Student account creation, profile updates, and
+                        password resets are handled exclusively by the Dean.
+                        Administrators may inspect student records for
+                        community extension monitoring purposes.
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <!-- STATISTICS -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="cn-card student-stat">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small">
+                                    Total Students
+                                </div>
+                                <div id="totalStudents" class="stat-number text-dark">
+                                    --
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="cn-card student-stat">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-success bg-opacity-10 text-success">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small">
+                                    Verified Students
+                                </div>
+                                <div id="verifiedStudents" class="stat-number text-success">
+                                    --
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="cn-card student-stat">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                                <i class="bi bi-person-exclamation"></i>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small">
+                                    Pending Records
+                                </div>
+                                <div id="pendingStudents" class="stat-number text-dark">
+                                    --
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="cn-card student-stat">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-info bg-opacity-10 text-info">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small">
+                                    Represented Courses
+                                </div>
+                                <div id="totalCourses" class="stat-number text-dark">
+                                    --
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STUDENT DIRECTORY -->
+            <div class="cn-card p-3">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+
+                    <h5 class="fw-bold text-dark mb-0 fs-6">
+                        <i class="bi bi-person-lines-fill text-primary me-2"></i>
+                        Registered Student Directory
+                    </h5>
+
+                    <span id="studentCountBadge" class="badge bg-primary">
+                        0 Students
+                    </span>
+
+                </div>
+
+                <!-- FILTERS -->
+                <div class="d-flex flex-wrap gap-2 mb-3">
+
+                    <div class="input-group input-group-sm search-control flex-grow-1">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="form-control"
+                            placeholder="Search student name, ID, or email..."
+                            aria-label="Search students"
+                        >
+                    </div>
+
+                    <select
+                        id="studentCourseFilter"
+                        class="form-select form-select-sm filter-control"
+                        style="max-width: 190px;"
+                        aria-label="Filter by course"
+                    >
                         <option value="ALL">All Courses</option>
                         <option value="BSIT">BSIT</option>
                         <option value="BSCS">BSCS</option>
@@ -76,393 +356,967 @@
                         <option value="BSPsych">BSPsych</option>
                         <option value="Juris Doctor">Juris Doctor</option>
                     </select>
-                    <div class="input-group input-group-sm" style="width: 260px;">
-                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                        <input type="text" id="searchInput" class="form-control" placeholder="Search name, ID, or email..." oninput="applyStudentFilters()">
-                    </div>
-                </div>
-            </div>
 
-            <div id="alertContainer"></div>
+                    <select
+                        id="statusFilter"
+                        class="form-select form-select-sm filter-control"
+                        style="max-width: 180px;"
+                        aria-label="Filter by account status"
+                    >
+                        <option value="ALL">All Statuses</option>
+                        <option value="Approved">Verified</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
 
-            <!-- Pending Students Card -->
-            <div class="cn-card p-3 mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold text-dark mb-0 fs-6">
-                        <i class="bi bi-hourglass-split text-warning me-2"></i>Pending Student Registrations
-                    </h5>
-                    <span id="pendingCountBadge" class="badge bg-warning text-dark">0 Pending</span>
+                    <button id="clearFiltersBtn" class="btn btn-light border btn-sm">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Clear
+                    </button>
+
                 </div>
+
+                <!-- STUDENT TABLE -->
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0" style="font-size: 0.875rem;">
-                        <thead class="table-light text-muted small text-uppercase">
+
+                    <table class="table table-hover align-middle mb-0 student-table">
+
+                        <thead class="table-light text-muted text-uppercase">
                             <tr>
                                 <th>Student Name</th>
                                 <th>Student ID</th>
                                 <th>Course</th>
-                                <th>Email</th>
-                                <th>Proof Attachment</th>
-                                <th class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="pendingTableBody">
-                            <tr><td colspan="6" class="text-center py-4 text-muted">Loading pending registrations...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div id="pendingPagination" class="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-3 border-top gap-2"></div>
-            </div>
-
-            <!-- Verified Students Card -->
-            <div class="cn-card p-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold text-dark mb-0 fs-6">
-                        <i class="bi bi-patch-check-fill text-success me-2"></i>Verified Student Volunteers
-                    </h5>
-                    <span id="verifiedCountBadge" class="badge bg-success">0 Verified</span>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0" style="font-size: 0.875rem;">
-                        <thead class="table-light text-muted small text-uppercase">
-                            <tr>
-                                <th>Student Name</th>
-                                <th>Student ID</th>
-                                <th>Course</th>
-                                <th>Email</th>
+                                <th>Email Address</th>
+                                <th>Account Status</th>
                                 <th class="text-end">Details</th>
                             </tr>
                         </thead>
-                        <tbody id="verifiedTableBody">
-                            <tr><td colspan="5" class="text-center py-4 text-muted">Loading verified students...</td></tr>
+
+                        <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                                    Loading student records...
+                                </td>
+                            </tr>
                         </tbody>
+
                     </table>
+
                 </div>
-                <div id="verifiedPagination" class="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-3 border-top gap-2"></div>
+
+                <!-- PAGINATION -->
+                <div id="studentPagination"
+                    class="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-3 border-top gap-2">
+                </div>
+
             </div>
+
         </main>
+
     </div>
+
 </div>
 
-<!-- Student Details & Document Inspection Modal -->
+<!-- STUDENT INSPECTION MODAL -->
 <div class="modal fade" id="studentDetailsModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
         <div class="modal-content border-0 shadow-lg rounded-4">
+
             <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title fw-bold"><i class="bi bi-person-vcard me-2"></i>Student Record & Document Review</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-person-vcard me-2"></i>
+                    Student Record Inspection
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
             </div>
+
             <div class="modal-body p-4">
-                <div id="modalLoading" class="text-center py-4">
-                    <div class="spinner-border text-primary" role="status"></div>
-                    <p class="text-muted small mt-2 mb-0">Loading student credentials...</p>
+
+                <div id="modalLoading" class="text-center py-5">
+
+                    <div class="spinner-border text-primary"></div>
+
+                    <p class="text-muted small mt-2 mb-0">
+                        Loading student information...
+                    </p>
+
                 </div>
+
+                <div id="modalError" class="alert alert-danger d-none"></div>
 
                 <div id="modalContent" class="d-none">
-                    <div class="row g-3 bg-light p-3 rounded-3 border mb-3">
-                        <div class="col-md-6">
-                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.68rem;">Full Name</small>
-                            <strong id="detFullName" class="text-dark fs-6">--</strong>
-                        </div>
-                        <div class="col-md-6">
-                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.68rem;">Student ID Number</small>
-                            <strong id="detStudentId" class="text-primary fs-6">--</strong>
-                        </div>
-                        <div class="col-md-6">
-                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.68rem;">Academic Program</small>
-                            <span id="detCourse" class="fw-semibold text-dark">--</span>
-                        </div>
-                        <div class="col-md-6">
-                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.68rem;">Email Address</small>
-                            <span id="detEmail" class="fw-semibold text-dark">--</span>
-                        </div>
-                        <div class="col-md-6">
-                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.68rem;">Registration Date</small>
-                            <span id="detCreatedAt" class="text-muted small">--</span>
-                        </div>
-                        <div class="col-md-6">
-                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.68rem;">Verification Status</small>
-                            <span id="detStatusBadge" class="badge bg-warning text-dark">Pending</span>
-                        </div>
+
+                    <div class="alert alert-primary small d-flex align-items-center gap-2">
+                        <i class="bi bi-lock-fill"></i>
+                        This student record is available for inspection only.
                     </div>
 
-                    <h6 class="fw-bold text-dark mb-2"><i class="bi bi-file-earmark-check me-1 text-primary"></i>Uploaded School ID / COR Proof</h6>
-                    <div id="detDocViewer" class="border rounded-3 p-3 bg-white text-center"></div>
+                    <!-- STUDENT INFORMATION -->
+                    <h6 class="fw-bold text-dark mb-3">
+                        <i class="bi bi-person-fill text-primary me-1"></i>
+                        Personal and Academic Information
+                    </h6>
+
+                    <div class="row g-3 bg-light p-3 rounded-3 border mb-4">
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Full Name</div>
+                            <div id="detFullName" class="detail-value">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Student ID Number</div>
+                            <div id="detStudentId" class="detail-value text-primary">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Academic Department</div>
+                            <div id="detDepartment" class="detail-value">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Academic Program</div>
+                            <div id="detCourse" class="detail-value">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Year Level</div>
+                            <div id="detYearLevel" class="detail-value">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Email Address</div>
+                            <div id="detEmail" class="detail-value">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Account Creation Date</div>
+                            <div id="detCreatedAt" class="detail-value">--</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="detail-label">Account Status</div>
+                            <span id="detStatusBadge" class="badge bg-secondary">
+                                --
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- LEGACY DOCUMENTS -->
+                    <h6 class="fw-bold text-dark mb-2">
+                        <i class="bi bi-file-earmark-check text-primary me-1"></i>
+                        Enrollment Documents
+                    </h6>
+
+                    <p class="text-muted small">
+                        Previously uploaded School ID or Certificate of
+                        Registration documents, if available.
+                    </p>
+
+                    <div id="detDocViewer"
+                        class="border rounded-3 p-3 bg-white text-center">
+                    </div>
+
                 </div>
+
             </div>
-            <div class="modal-footer bg-light" id="modalActionFooter">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+
+            <!-- READ-ONLY MODAL FOOTER -->
+            <div class="modal-footer bg-light">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary btn-sm fw-semibold"
+                    data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-lg me-1"></i>
+                    Close Record
+
+                </button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/modal-alert.js"></script>
+<script src="/assets/js/auth-helper.js"></script>
+
 <script>
-let allPending = [];
-let allVerified = [];
-let filteredPending = [];
-let filteredVerified = [];
-let pendingPage = 1;
-let verifiedPage = 1;
-const PAGE_SIZE = 10;
+'use strict';
+
+// ==========================================
+// GLOBAL VARIABLES
+// ==========================================
+
+let allStudents = [];
+let filteredStudents = [];
+let currentPage = 1;
 let detailsModal;
+let detailRequestId = 0;
+
+const PAGE_SIZE = 10;
+
+// ==========================================
+// ACADEMIC DEPARTMENT MAPPING
+// ==========================================
+
+const COURSE_DEPARTMENTS = {
+    'BSIT': 'College of Computer Studies',
+    'BSCS': 'College of Computer Studies',
+    'BSBA': 'College of Business Administration',
+    'BEEd': 'College of Teacher Education',
+    'BSEd': 'College of Teacher Education',
+    'BSCrim': 'College of Criminal Justice Education',
+    'BSHM': 'College of Hospitality Management',
+    'BSMT': 'College of Maritime Education',
+    'BSMarE': 'College of Maritime Education',
+    'BSN': 'College of Nursing and Midwifery',
+    'Midwifery': 'College of Nursing and Midwifery',
+    'BS MedTech': 'College of Medical Technology',
+    'BSPsych': 'College of Psychology',
+    'Juris Doctor': 'College of Law'
+};
+
+// ==========================================
+// HTML ESCAPING
+// ==========================================
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(
+        /[&<>"']/g,
+        character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]
+    );
+}
+
+// ==========================================
+// AUTHORIZATION
+// ==========================================
+
+function checkAdminAccess() {
+    const auth = window.CollabNetAuth;
+
+    if (!auth || !auth.isAuthenticated()) {
+        window.location.replace('/index.html');
+        return false;
+    }
+
+    if (auth.mustChangePassword()) {
+        window.location.replace('/change_password.html');
+        return false;
+    }
+
+    const role = auth.getRole();
+
+    if (!['admin', 'extension director'].includes(role)) {
+        window.location.replace(auth.getDashboardUrl());
+        return false;
+    }
+
+    const user = auth.getUser();
+
+    document.getElementById('sidebarUserName').textContent =
+        user?.full_name || 'Extension Director';
+
+    document.getElementById('sidebarRole').textContent =
+        role === 'admin' ? 'Admin' : 'Extension Director';
+
+    return true;
+}
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    detailsModal = new bootstrap.Modal(document.getElementById('studentDetailsModal'));
+    if (!checkAdminAccess()) return;
+
+    detailsModal = new bootstrap.Modal(
+        document.getElementById('studentDetailsModal')
+    );
+
+    document.getElementById('studentDetailsModal')
+        .addEventListener('hidden.bs.modal', () => {
+            detailRequestId++;
+            document.getElementById('detDocViewer').replaceChildren();
+        });
+
+    document.getElementById('searchInput')
+        .addEventListener('input', applyStudentFilters);
+
+    document.getElementById('studentCourseFilter')
+        .addEventListener('change', applyStudentFilters);
+
+    document.getElementById('statusFilter')
+        .addEventListener('change', applyStudentFilters);
+
+    document.getElementById('refreshBtn')
+        .addEventListener('click', loadStudents);
+
+    document.getElementById('clearFiltersBtn')
+        .addEventListener('click', clearFilters);
+
+    document.getElementById('logoutBtn')
+        .addEventListener('click', () => {
+            CollabNetAuth.logout();
+        });
+
     loadStudents();
 });
 
-async function loadStudents() {
-    const token = localStorage.getItem('token');
-    if (!token) { window.location.href = '/index.html'; return; }
+// ==========================================
+// DISPLAY ERROR
+// ==========================================
 
-    try {
-        const res = await fetch('/api/admin/students', {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const data = await res.json();
-        if (!data.success) return;
-
-        allPending = data.pendingStudents || [];
-        allVerified = data.verifiedStudents || [];
-        applyStudentFilters();
-    } catch (err) {
-        console.error('Load students error:', err);
-    }
-}
-
-function applyStudentFilters() {
-    const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
-    const courseFilter = document.getElementById('studentCourseFilter')?.value || 'ALL';
-
-    const filterFn = s => {
-        const matchesQuery = !q ||
-            (s.full_name || '').toLowerCase().includes(q) ||
-            (s.student_id || '').toLowerCase().includes(q) ||
-            (s.course || '').toLowerCase().includes(q) ||
-            (s.email || '').toLowerCase().includes(q);
-        const matchesCourse = courseFilter === 'ALL' || (s.course || '') === courseFilter;
-        return matchesQuery && matchesCourse;
-    };
-
-    filteredPending = allPending.filter(filterFn);
-    filteredVerified = allVerified.filter(filterFn);
-    pendingPage = 1;
-    verifiedPage = 1;
-    renderAllPages();
-}
-
-function goToPendingPage(page) {
-    const totalPages = Math.max(1, Math.ceil(filteredPending.length / PAGE_SIZE));
-    pendingPage = Math.min(Math.max(1, page), totalPages);
-    renderAllPages();
-}
-
-function goToVerifiedPage(page) {
-    const totalPages = Math.max(1, Math.ceil(filteredVerified.length / PAGE_SIZE));
-    verifiedPage = Math.min(Math.max(1, page), totalPages);
-    renderAllPages();
-}
-
-function renderAllPages() {
-    document.getElementById('pendingCountBadge').textContent = `${filteredPending.length} Pending`;
-    document.getElementById('verifiedCountBadge').textContent = `${filteredVerified.length} Verified`;
-
-    const pTotal = filteredPending.length;
-    const pTotalPages = Math.max(1, Math.ceil(pTotal / PAGE_SIZE));
-    if (pendingPage > pTotalPages) pendingPage = pTotalPages;
-    const pStart = (pendingPage - 1) * PAGE_SIZE;
-    const pItems = filteredPending.slice(pStart, pStart + PAGE_SIZE);
-
-    const vTotal = filteredVerified.length;
-    const vTotalPages = Math.max(1, Math.ceil(vTotal / PAGE_SIZE));
-    if (verifiedPage > vTotalPages) verifiedPage = vTotalPages;
-    const vStart = (verifiedPage - 1) * PAGE_SIZE;
-    const vItems = filteredVerified.slice(vStart, vStart + PAGE_SIZE);
-
-    renderTables(pItems, vItems);
-    renderPager('pendingPagination', pTotal, pStart, pItems.length, pendingPage, pTotalPages, 'goToPendingPage');
-    renderPager('verifiedPagination', vTotal, vStart, vItems.length, verifiedPage, vTotalPages, 'goToVerifiedPage');
-}
-
-function renderPager(elId, total, startIdx, count, page, totalPages, fnName) {
-    const el = document.getElementById(elId);
-    if (total === 0) {
-        el.innerHTML = `<small class="text-muted">Showing 0 records</small>`;
-        return;
-    }
-    el.innerHTML = `
-        <small class="text-muted">Showing <strong>${startIdx + 1}–${startIdx + count}</strong> of <strong>${total}</strong> students</small>
-        <div class="btn-group btn-group-sm">
-            <button class="btn btn-outline-secondary" onclick="${fnName}(${page - 1})" ${page <= 1 ? 'disabled' : ''}>
-                <i class="bi bi-chevron-left"></i> Prev
-            </button>
-            <span class="btn btn-light border disabled text-dark fw-semibold">Page ${page} of ${totalPages}</span>
-            <button class="btn btn-outline-secondary" onclick="${fnName}(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>
-                Next <i class="bi bi-chevron-right"></i>
+function showError(message) {
+    document.getElementById('alertContainer').innerHTML = `
+        <div class="alert alert-danger alert-dismissible fade show small">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            ${escapeHtml(message)}
+            <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
             </button>
         </div>
     `;
 }
 
-function renderTables(pendingList, verifiedList) {
-    const pendingBody = document.getElementById('pendingTableBody');
-    if (pendingList.length === 0) {
-        pendingBody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No pending student registrations match the current filter.</td></tr>`;
-    } else {
-        pendingBody.innerHTML = pendingList.map(s => `
-            <tr>
-                <td class="fw-bold text-dark">${s.full_name}</td>
-                <td><span class="badge bg-light text-dark border">${s.student_id || 'N/A'}</span></td>
-                <td>${s.course || 'N/A'}</td>
-                <td class="text-muted">${s.email}</td>
-                <td>
-                    ${s.has_doc 
-                        ? `<span class="badge bg-info bg-opacity-10 text-info-emphasis border border-info"><i class="bi bi-paperclip me-1"></i>ID / COR Attached</span>` 
-                        : `<span class="badge bg-secondary bg-opacity-10 text-secondary">No Attachment</span>`}
-                </td>
-                <td class="text-end text-nowrap">
-                    <button onclick="viewStudentDetails(${s.user_id})" class="btn btn-sm btn-outline-primary fw-semibold me-1">
-                        <i class="bi bi-eye me-1"></i>View Details
-                    </button>
-                    <button onclick="verifyStudent(${s.user_id}, 'approve')" class="btn btn-sm btn-success fw-semibold me-1">
-                        <i class="bi bi-check-lg"></i> Approve
-                    </button>
-                    <button onclick="verifyStudent(${s.user_id}, 'reject')" class="btn btn-sm btn-outline-danger fw-semibold">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
-                </td>
-            </tr>
-        `).join('');
-    }
+// ==========================================
+// LOAD STUDENT RECORDS
+// ==========================================
 
-    const verifiedBody = document.getElementById('verifiedTableBody');
-    if (verifiedList.length === 0) {
-        verifiedBody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">No verified students match the current filter.</td></tr>`;
-    } else {
-        verifiedBody.innerHTML = verifiedList.map(s => `
-            <tr>
-                <td class="fw-bold text-dark">${s.full_name}</td>
-                <td><span class="badge bg-light text-dark border">${s.student_id || 'N/A'}</span></td>
-                <td>${s.course || 'N/A'}</td>
-                <td class="text-muted">${s.email}</td>
-                <td class="text-end">
-                    <button onclick="viewStudentDetails(${s.user_id})" class="btn btn-sm btn-light border fw-semibold">
-                        <i class="bi bi-person-lines-fill me-1"></i>Inspect Record
-                    </button>
-                </td>
-            </tr>
-        `).join('');
-    }
-}
+async function loadStudents() {
+    const refreshBtn = document.getElementById('refreshBtn');
 
-async function viewStudentDetails(userId) {
-    const token = localStorage.getItem('token');
-    document.getElementById('modalLoading').classList.remove('d-none');
-    document.getElementById('modalContent').classList.add('d-none');
-    detailsModal.show();
+    refreshBtn.disabled = true;
+
+    refreshBtn.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-1"></span>
+        Loading...
+    `;
+
+    document.getElementById('alertContainer').replaceChildren();
 
     try {
-        const res = await fetch(`/api/admin/students/${userId}`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const res = await authFetch('/api/admin/students');
+
         const data = await res.json();
 
         if (!res.ok || !data.success) {
-            alert(data.error || 'Failed to load student details.');
-            detailsModal.hide();
-            return;
+            throw new Error(
+                data.error || data.message || 'Failed to load student records.'
+            );
         }
 
-        const st = data.student;
-        document.getElementById('detFullName').textContent = st.full_name;
-        document.getElementById('detStudentId').textContent = st.student_id || 'N/A';
-        document.getElementById('detCourse').textContent = st.course || 'N/A';
-        document.getElementById('detEmail').textContent = st.email;
-        document.getElementById('detCreatedAt').textContent = st.created_at ? new Date(st.created_at).toLocaleString() : 'Recorded';
+        // Supports the existing Admin API and
+        // the upcoming read-only student directory API.
 
-        const statusBadge = document.getElementById('detStatusBadge');
-        statusBadge.textContent = st.verification_status;
-        statusBadge.className = st.verification_status === 'Approved' ? 'badge bg-success' : 'badge bg-warning text-dark';
+        const students = Array.isArray(data.students)
+            ? data.students
+            : [
+                ...(data.pendingStudents || []),
+                ...(data.verifiedStudents || []),
+                ...(data.rejectedStudents || [])
+            ];
 
-        const viewer = document.getElementById('detDocViewer');
-        if (st.verification_doc) {
-            if (st.verification_doc.startsWith('data:application/pdf')) {
-                viewer.innerHTML = `
-                    <iframe src="${st.verification_doc}" width="100%" height="360px" class="border-0 rounded"></iframe>
-                    <a href="${st.verification_doc}" download="${st.verification_doc_name || 'COR_Document.pdf'}" class="btn btn-sm btn-outline-primary mt-2">
-                        <i class="bi bi-download me-1"></i>Download PDF Document
-                    </a>
-                `;
-            } else {
-                viewer.innerHTML = `
-                    <img src="${st.verification_doc}" alt="Student Proof" class="img-fluid rounded shadow-sm" style="max-height: 380px;">
-                    <div class="mt-2">
-                        <a href="${st.verification_doc}" download="${st.verification_doc_name || 'Student_ID.jpg'}" class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-download me-1"></i>Download Full Image
-                        </a>
-                    </div>
-                `;
-            }
-        } else {
-            viewer.innerHTML = `<p class="text-muted small py-4 mb-0"><i class="bi bi-file-earmark-x fs-3 d-block mb-1"></i>No School ID or COR attachment uploaded for this account.</p>`;
-        }
+        // Remove duplicate records.
 
-        const footer = document.getElementById('modalActionFooter');
-        if (st.verification_status === 'Pending') {
-            footer.innerHTML = `
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
-                <button type="button" onclick="verifyStudent(${st.user_id}, 'reject', true)" class="btn btn-danger btn-sm fw-bold">
-                    <i class="bi bi-x-circle me-1"></i>Reject Account
-                </button>
-                <button type="button" onclick="verifyStudent(${st.user_id}, 'approve', true)" class="btn btn-success btn-sm fw-bold">
-                    <i class="bi bi-check-circle me-1"></i>Approve & Verify Student
-                </button>
-            `;
-        } else {
-            footer.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>`;
-        }
+        allStudents = Array.from(
+            new Map(
+                students.map(student => [
+                    student.user_id,
+                    student
+                ])
+            ).values()
+        );
 
-        document.getElementById('modalLoading').classList.add('d-none');
-        document.getElementById('modalContent').classList.remove('d-none');
+        allStudents.sort((a, b) =>
+            String(a.full_name || '').localeCompare(
+                String(b.full_name || '')
+            )
+        );
+
+        updateStatistics();
+        applyStudentFilters();
+
     } catch (err) {
-        console.error('View details error:', err);
+        console.error('Load Student Records Error:', err);
+
+        allStudents = [];
+        filteredStudents = [];
+
+        [
+            'totalStudents',
+            'verifiedStudents',
+            'pendingStudents',
+            'totalCourses'
+        ].forEach(id => {
+            document.getElementById(id).textContent = '--';
+        });
+
+        document.getElementById('studentCountBadge').textContent =
+            'Unavailable';
+
+        document.getElementById('studentTableBody').innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-5 text-danger">
+                    <i class="bi bi-exclamation-triangle fs-4 d-block mb-2"></i>
+                    Unable to load student records.
+                </td>
+            </tr>
+        `;
+
+        document.getElementById('studentPagination').replaceChildren();
+
+        showError(err.message);
+
+    } finally {
+        refreshBtn.disabled = false;
+
+        refreshBtn.innerHTML = `
+            <i class="bi bi-arrow-clockwise me-1"></i>
+            Refresh Records
+        `;
     }
 }
 
-async function verifyStudent(user_id, action, closeModal = false) {
-    const token = localStorage.getItem('token');
-    try {
-        const res = await fetch('/api/admin/students/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-            body: JSON.stringify({ user_id, action })
+// ==========================================
+// UPDATE STATISTICS
+// ==========================================
+
+function updateStatistics() {
+    const verified = allStudents.filter(
+        student => student.verification_status === 'Approved'
+    ).length;
+
+    const pending = allStudents.filter(
+        student => student.verification_status === 'Pending'
+    ).length;
+
+    const courses = new Set(
+        allStudents
+            .map(student => String(student.course || '').trim().toLowerCase())
+            .filter(Boolean)
+    );
+
+    document.getElementById('totalStudents').textContent =
+        allStudents.length;
+
+    document.getElementById('verifiedStudents').textContent =
+        verified;
+
+    document.getElementById('pendingStudents').textContent =
+        pending;
+
+    document.getElementById('totalCourses').textContent =
+        courses.size;
+}
+
+// ==========================================
+// FILTER STUDENT RECORDS
+// ==========================================
+
+function applyStudentFilters() {
+    const search = document.getElementById('searchInput')
+        .value.trim().toLowerCase();
+
+    const course = document.getElementById('studentCourseFilter').value;
+
+    const status = document.getElementById('statusFilter').value;
+
+    filteredStudents = allStudents.filter(student => {
+        const searchableText = [
+            student.full_name,
+            student.student_id,
+            student.email,
+            student.course
+        ].map(value => String(value || '').toLowerCase());
+
+        const matchesSearch =
+            !search || searchableText.some(value =>
+                value.includes(search)
+            );
+
+        const matchesCourse =
+            course === 'ALL' ||
+            String(student.course || '').trim().toLowerCase() ===
+            course.toLowerCase();
+
+        const matchesStatus =
+            status === 'ALL' ||
+            student.verification_status === status;
+
+        return matchesSearch && matchesCourse && matchesStatus;
+    });
+
+    currentPage = 1;
+    renderStudents();
+}
+
+// ==========================================
+// CLEAR FILTERS
+// ==========================================
+
+function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('studentCourseFilter').value = 'ALL';
+    document.getElementById('statusFilter').value = 'ALL';
+
+    applyStudentFilters();
+}
+
+// ==========================================
+// STATUS BADGE
+// ==========================================
+
+function getStatusBadge(status) {
+    switch (status) {
+        case 'Approved':
+            return {
+                label: 'Verified',
+                className: 'badge bg-success'
+            };
+
+        case 'Pending':
+            return {
+                label: 'Pending',
+                className: 'badge bg-warning text-dark'
+            };
+
+        case 'Rejected':
+            return {
+                label: 'Rejected',
+                className: 'badge bg-danger'
+            };
+
+        default:
+            return {
+                label: status || 'Unknown',
+                className: 'badge bg-secondary'
+            };
+    }
+}
+
+// ==========================================
+// STUDENT INITIALS
+// ==========================================
+
+function getInitials(name) {
+    return String(name || 'Student')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0).toUpperCase())
+        .join('');
+}
+
+// ==========================================
+// RENDER STUDENT DIRECTORY
+// ==========================================
+
+function renderStudents() {
+    const tableBody = document.getElementById('studentTableBody');
+
+    const total = filteredStudents.length;
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(total / PAGE_SIZE)
+    );
+
+    currentPage = Math.min(
+        Math.max(1, currentPage),
+        totalPages
+    );
+
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+
+    const pageStudents = filteredStudents.slice(
+        startIndex,
+        startIndex + PAGE_SIZE
+    );
+
+    document.getElementById('studentCountBadge').textContent =
+        `${total} Student${total === 1 ? '' : 's'}`;
+
+    if (pageStudents.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-5 text-muted">
+                    <i class="bi bi-people fs-2 d-block mb-2"></i>
+                    No student records match your filters.
+                </td>
+            </tr>
+        `;
+
+        renderPagination(total, startIndex, 0, totalPages);
+        return;
+    }
+
+    tableBody.innerHTML = pageStudents.map(student => {
+        const status = getStatusBadge(
+            student.verification_status
+        );
+
+        const userId = Number(student.user_id);
+
+        const validId =
+            Number.isSafeInteger(userId) && userId > 0;
+
+        return `
+            <tr>
+                <td>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="student-avatar">
+                            ${escapeHtml(getInitials(student.full_name))}
+                        </div>
+
+                        <span class="fw-bold text-dark">
+                            ${escapeHtml(student.full_name || 'Unnamed Student')}
+                        </span>
+                    </div>
+                </td>
+
+                <td>
+                    <span class="badge bg-light text-dark border">
+                        ${escapeHtml(student.student_id || 'N/A')}
+                    </span>
+                </td>
+
+                <td>
+                    ${escapeHtml(student.course || 'Unassigned')}
+                </td>
+
+                <td class="text-muted">
+                    ${escapeHtml(student.email || 'N/A')}
+                </td>
+
+                <td>
+                    <span class="${status.className}">
+                        ${escapeHtml(status.label)}
+                    </span>
+                </td>
+
+                <td class="text-end text-nowrap">
+                    <button
+                        class="btn btn-sm btn-outline-primary fw-semibold inspect-btn"
+                        data-user-id="${validId ? userId : ''}"
+                        ${validId ? '' : 'disabled'}>
+
+                        <i class="bi bi-eye me-1"></i>
+                        Inspect Record
+
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    tableBody.querySelectorAll('.inspect-btn')
+        .forEach(button => {
+            button.addEventListener('click', () => {
+                viewStudentDetails(
+                    Number(button.dataset.userId)
+                );
+            });
         });
+
+    renderPagination(
+        total,
+        startIndex,
+        pageStudents.length,
+        totalPages
+    );
+}
+
+// ==========================================
+// PAGINATION
+// ==========================================
+
+function renderPagination(total, startIndex, count, totalPages) {
+    const pagination = document.getElementById('studentPagination');
+
+    if (total === 0) {
+        pagination.innerHTML = `
+            <small class="text-muted">
+                Showing 0 student records
+            </small>
+        `;
+        return;
+    }
+
+    pagination.innerHTML = `
+        <small class="text-muted">
+            Showing
+            <strong>${startIndex + 1}–${startIndex + count}</strong>
+            of <strong>${total}</strong> students
+        </small>
+
+        <div class="btn-group btn-group-sm">
+
+            <button
+                id="previousPageBtn"
+                class="btn btn-outline-secondary"
+                ${currentPage <= 1 ? 'disabled' : ''}>
+
+                <i class="bi bi-chevron-left"></i>
+                Previous
+
+            </button>
+
+            <span class="btn btn-light border disabled fw-semibold">
+                Page ${currentPage} of ${totalPages}
+            </span>
+
+            <button
+                id="nextPageBtn"
+                class="btn btn-outline-secondary"
+                ${currentPage >= totalPages ? 'disabled' : ''}>
+
+                Next
+                <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+        </div>
+    `;
+
+    document.getElementById('previousPageBtn')
+        .addEventListener('click', () => {
+            currentPage--;
+            renderStudents();
+        });
+
+    document.getElementById('nextPageBtn')
+        .addEventListener('click', () => {
+            currentPage++;
+            renderStudents();
+        });
+}
+
+// ==========================================
+// GET DEPARTMENT FROM COURSE
+// ==========================================
+
+function getDepartment(course) {
+    const normalizedCourse =
+        String(course || '').trim().toLowerCase();
+
+    const match = Object.keys(COURSE_DEPARTMENTS)
+        .find(key => key.toLowerCase() === normalizedCourse);
+
+    return match
+        ? COURSE_DEPARTMENTS[match]
+        : 'Unassigned Department';
+}
+
+// ==========================================
+// FORMAT DATE
+// ==========================================
+
+function formatDate(value) {
+    if (!value) return 'Not recorded';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return 'Not recorded';
+    }
+
+    return date.toLocaleDateString('en-PH', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+// ==========================================
+// INSPECT STUDENT RECORD
+// ==========================================
+
+async function viewStudentDetails(userId) {
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
+        return;
+    }
+
+    const requestId = ++detailRequestId;
+
+    const loading = document.getElementById('modalLoading');
+    const content = document.getElementById('modalContent');
+    const errorBox = document.getElementById('modalError');
+
+    loading.classList.remove('d-none');
+    content.classList.add('d-none');
+    errorBox.classList.add('d-none');
+
+    document.getElementById('detDocViewer').replaceChildren();
+
+    detailsModal.show();
+
+    try {
+        const res = await authFetch(
+            `/api/admin/students/${userId}`
+        );
+
         const data = await res.json();
 
-        if (res.ok) {
-            if (closeModal) detailsModal.hide();
-            document.getElementById('alertContainer').innerHTML = `
-                <div class="alert alert-success alert-dismissible fade show py-2 small mb-3">
-                    <i class="bi bi-check-circle-fill me-1"></i>${data.message}
-                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
-                </div>
-            `;
-            loadStudents();
-        } else {
-            alert(data.error || 'Verification failed.');
+        if (requestId !== detailRequestId) return;
+
+        if (!res.ok || !data.success || !data.student) {
+            throw new Error(
+                data.error || 'Failed to retrieve student information.'
+            );
         }
+
+        const student = data.student;
+
+        document.getElementById('detFullName').textContent =
+            student.full_name || 'N/A';
+
+        document.getElementById('detStudentId').textContent =
+            student.student_id || 'N/A';
+
+        document.getElementById('detDepartment').textContent =
+            student.department_name || getDepartment(student.course);
+
+        document.getElementById('detCourse').textContent =
+            student.course || 'Unassigned';
+
+        document.getElementById('detYearLevel').textContent =
+            student.year_level || 'Not assigned';
+
+        document.getElementById('detEmail').textContent =
+            student.email || 'N/A';
+
+        document.getElementById('detCreatedAt').textContent =
+            formatDate(student.created_at);
+
+        const status = getStatusBadge(
+            student.verification_status
+        );
+
+        const statusBadge = document.getElementById('detStatusBadge');
+
+        statusBadge.textContent = status.label;
+        statusBadge.className = status.className;
+
+        renderEnrollmentDocument(student);
+
+        content.classList.remove('d-none');
+
     } catch (err) {
-        console.error('Verify error:', err);
+        if (requestId !== detailRequestId) return;
+
+        console.error('Inspect Student Record Error:', err);
+
+        errorBox.textContent = err.message;
+        errorBox.classList.remove('d-none');
+
+    } finally {
+        if (requestId === detailRequestId) {
+            loading.classList.add('d-none');
+        }
     }
 }
 
-document.getElementById('logoutBtn').addEventListener('click', () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = '/index.html';
-});
+// ==========================================
+// LEGACY ENROLLMENT DOCUMENT VIEWER
+// ==========================================
+
+function renderEnrollmentDocument(student) {
+    const viewer = document.getElementById('detDocViewer');
+
+    viewer.replaceChildren();
+
+    const documentData = student.verification_doc;
+
+    if (!documentData || typeof documentData !== 'string') {
+        viewer.innerHTML = `
+            <div class="text-muted small py-4">
+                <i class="bi bi-file-earmark-x fs-2 d-block mb-2"></i>
+                No enrollment document is attached to this account.
+                <div class="mt-1">
+                    Accounts created by the Dean may not have uploaded
+                    enrollment documents.
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    const isPdf =
+        /^data:application\/pdf;base64,[A-Za-z0-9+/=\r\n]+$/i
+            .test(documentData);
+
+    const isImage =
+        /^data:image\/(?:jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/i
+            .test(documentData);
+
+    if (!isPdf && !isImage) {
+        viewer.innerHTML = `
+            <p class="text-muted small py-3 mb-0">
+                This attachment cannot be previewed safely.
+            </p>
+        `;
+        return;
+    }
+
+    const fileName = document.createElement('p');
+
+    fileName.className = 'small fw-semibold text-muted mb-3';
+
+    fileName.textContent =
+        student.verification_doc_name || 'Enrollment Document';
+
+    viewer.appendChild(fileName);
+
+    if (isPdf) {
+        const frame = document.createElement('iframe');
+
+        frame.src = documentData;
+        frame.width = '100%';
+        frame.height = '360';
+        frame.title = 'Enrollment Document Preview';
+        frame.className = 'border-0 rounded';
+
+        frame.setAttribute('sandbox', '');
+
+        viewer.appendChild(frame);
+
+    } else {
+        const image = document.createElement('img');
+
+        image.src = documentData;
+        image.alt = 'Previously uploaded enrollment proof';
+        image.className = 'img-fluid rounded shadow-sm';
+        image.style.maxHeight = '380px';
+
+        viewer.appendChild(image);
+    }
+}
 </script>
+
 </body>
 </html>
